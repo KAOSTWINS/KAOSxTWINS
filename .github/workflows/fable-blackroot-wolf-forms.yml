@@ -1,0 +1,72 @@
+name: Import Blackroot Balverine forms
+on:
+  push:
+    branches: [main]
+    paths: ['fable/fable-blackroot-wolf-forms-v084.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fable-blackroot-wolf-forms
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate originals and attach alternate portraits
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import hashlib, re, html
+          root = Path('fable')
+          pack = root / 'fable-blackroot-wolf-forms-v084.zip'
+          assert hashlib.sha256(pack.read_bytes()).hexdigest() == 'd7bc54c3e36258a9fc7c5c3a65a7e0448ec3157a25dd1ac42a4584bdf0844030'
+          forms = {'alaric-vane':'Alaric Vane','hester':'Hester','osric':'Osric','garran':'Garran'}
+          names = {f'assets/characters/char.{key}-balverine.webp' for key in forms}
+          with ZipFile(pack) as z:
+              assert len(z.infolist()) == 4 and set(z.namelist()) == names and z.testzip() is None
+              for name in names:
+                  data = z.read(name)
+                  assert 12 < len(data) < 1024**2 and data[:4] == b'RIFF' and data[8:12] == b'WEBP'
+                  target = root / name
+                  assert not target.exists()
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+          page = root / 'characters.html'
+          source = page.read_text(encoding='utf-8')
+          assert source.count('<article class="portrait" id=') == 74
+          for key, name in forms.items():
+              pattern = r'<article class="portrait" id="' + re.escape(key) + r'"[^>]*>[\s\S]*?</article>'
+              match = re.search(pattern, source)
+              assert match and 'portrait-form-open' not in match.group(0)
+              safe = html.escape(name, quote=True)
+              button = f'<button type="button" class="portrait-form-open" data-form-role="Balverine form · Blackroot Pack" aria-label="View {safe} in Balverine form"><img loading="lazy" src="assets/characters/char.{key}-balverine.webp?v=084" alt="{safe} · Balverine form"><span><small>BLACKROOT PACK</small><strong>Balverine form</strong><small>View alternate portrait ↗</small></span></button>'
+              source = source[:match.start()] + match.group(0).replace('</article>', button + '</article>') + source[match.end():]
+          source = source.replace('world.css?v=082','world.css?v=084').replace('world.js?v=082','world.js?v=084')
+          assert source.count('class="portrait-form-open"') == 5
+          assert source.count('<article class="portrait" id=') == 74
+          page.write_text(source, encoding='utf-8')
+          js = root / 'world.js'
+          source = js.read_text(encoding='utf-8')
+          old = "b.classList.contains('portrait-form-open')?'White Balverine form · The Beast of Blackroot':"
+          assert old in source
+          source = source.replace(old, "b.classList.contains('portrait-form-open')?(b.dataset.formRole||'White Balverine form · The Beast of Blackroot'):")
+          js.write_text(source, encoding='utf-8')
+          css = root / 'world.css'
+          source = css.read_text(encoding='utf-8')
+          source += '\n/* V0.8.4 Blackroot alternate forms */\n.portrait:has(>.portrait-form-open){display:flex;flex-direction:column}.portrait:has(>.portrait-form-open)>.portrait-open{height:auto;flex:1 1 auto}\n'
+          css.write_text(source, encoding='utf-8')
+          pack.unlink()
+          PY
+      - name: Stage verified import
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "fable-blackroot-wolf-forms-${GITHUB_RUN_ID}"
+          git add -- fable/assets/characters fable/characters.html fable/world.js fable/world.css fable/fable-blackroot-wolf-forms-v084.zip
+          git commit -m "Add original Balverine forms for Alaric, Hester, Osric and Garran"
+          git push origin HEAD
