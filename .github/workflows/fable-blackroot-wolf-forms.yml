@@ -2,7 +2,7 @@ name: Import Blackroot Balverine forms
 on:
   push:
     branches: [main]
-    paths: ['fable/fable-blackroot-wolf-forms-v084.zip']
+    paths: ['fable/fable-blackroot-wolf-forms-v084.zip', 'fable-blackroot-wolf-forms-v084.zip', '.github/workflows/fable-blackroot-wolf-forms.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,6 +24,8 @@ jobs:
           import hashlib, re, html
           root = Path('fable')
           pack = root / 'fable-blackroot-wolf-forms-v084.zip'
+          if not pack.exists():
+              pack = Path('fable-blackroot-wolf-forms-v084.zip')
           assert hashlib.sha256(pack.read_bytes()).hexdigest() == 'd7bc54c3e36258a9fc7c5c3a65a7e0448ec3157a25dd1ac42a4584bdf0844030'
           forms = {'alaric-vane':'Alaric Vane','hester':'Hester','osric':'Osric','garran':'Garran'}
           names = {f'assets/characters/char.{key}-balverine.webp' for key in forms}
@@ -67,6 +69,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "fable-blackroot-wolf-forms-${GITHUB_RUN_ID}"
-          git add -- fable/assets/characters fable/characters.html fable/world.js fable/world.css fable/fable-blackroot-wolf-forms-v084.zip
+          git add -- fable/assets/characters fable/characters.html fable/world.js fable/world.css
+          git add -u -- .
           git commit -m "Add original Balverine forms for Alaric, Hester, Osric and Garran"
           git push origin HEAD
