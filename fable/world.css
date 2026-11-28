@@ -43,3 +43,6 @@
 
 /* V0.8.2 Blackroot alternate form */
 #godfrey-grimshaw{display:flex;flex-direction:column}#godfrey-grimshaw>.portrait-open{height:auto;flex:1 1 auto}.portrait-form-open{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;border:0;border-top:1px solid #775c3b;border-radius:0;padding:10px;background:#2d211b;color:#e7c68d;text-align:left;cursor:pointer}.portrait .portrait-form-open img{width:78px;flex:0 0 78px;height:96px;aspect-ratio:auto;object-fit:contain;border:1px solid #775c3b;border-radius:4px}.portrait-form-open span{min-width:0;overflow-wrap:anywhere}.portrait-form-open strong,.portrait-form-open small{display:block}.portrait-form-open strong{font:17px/1.3 Georgia,serif;margin:5px 0}.portrait-form-open small{font-size:10px;color:#cfb58c}.portrait-form-open:focus-visible{outline:2px solid #e3b96c;outline-offset:-3px}@media(max-width:500px){.portrait .portrait-form-open img{width:54px;flex-basis:54px;height:78px}.portrait-form-open{gap:6px;padding:7px}.portrait-form-open strong{font-size:13px}}
+
+/* V0.8.4 Blackroot alternate forms */
+.portrait:has(>.portrait-form-open){display:flex;flex-direction:column}.portrait:has(>.portrait-form-open)>.portrait-open{height:auto;flex:1 1 auto}
