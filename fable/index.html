@@ -3,11 +3,11 @@
 .hero-card-bonds{padding:18px 20px;border-top:1px solid #896742;background:linear-gradient(145deg,#33201e,#211715)}
 .hero-bonds-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .hero-bonds-heading h4{margin:3px 0 0;color:#ecd2a0;font:21px/1.2 Georgia,serif}
-.hero-bond-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:8px;align-items:stretch}
+.hero-bond-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px;align-items:stretch}
 .hero-bond-tile{min-width:0;border:1px solid #8c6c48;background:#241a17;border-radius:4px;overflow:hidden}
 .hero-bond-tile.romantic{border-color:#a76570;background:#3a2028}
-.hero-bond-portrait{height:110px;background:radial-gradient(ellipse,#5c392e,#201513);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hero-bond-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.hero-bond-portrait{width:100%;aspect-ratio:2/3;background:#171211;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bond-portrait img{width:100%;height:100%;object-fit:contain;object-position:center top;display:block}
 .hero-bond-fallback{color:#e1bb7c;font:42px Georgia,serif}
 .hero-bond-info{display:flex;flex-direction:column;gap:4px;padding:9px 7px;overflow-wrap:anywhere}
 .hero-bond-info strong{color:#f0d6a6;font:15px/1.2 Georgia,serif}
@@ -15,7 +15,10 @@
 .hero-bond-status{font-style:italic}
 .hero-bond-note{border-left:3px solid #9e4e5b;background:#3a222a;margin:14px 0 0;padding:10px 14px}
 .hero-bond-note p{font:italic 15px/1.5 Georgia,serif;color:#e8cfab;margin:4px 0 0}
-@media(max-width:500px){.hero-card-bonds{padding:12px}.hero-bond-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-bond-portrait{height:98px}.hero-bonds-heading h4{font-size:18px}}
+#heroBonds .life-records{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));align-items:start}
+#heroBonds .life-card{max-width:340px;width:100%;box-sizing:border-box}
+#heroBonds .life-card>.life-art{width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;object-position:center top;background:#171211}
+@media(max-width:500px){.hero-card-bonds{padding:12px}.hero-bond-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-bonds-heading h4{font-size:18px}#heroBonds .life-records{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#heroBonds .life-card-body{padding:10px}#heroBonds .life-card-body h3{font-size:18px}}
 </style></head><body>
 <header class="top"><a class="brand" href="#home"><span class="crown">♛</span><span>FABLE<small>THE KING'S DUE</small></span></a><a class="kaos-home-button" href="https://kaostwins.github.io/KAOSxTWINS/">← Back to KAOSTWINS</a><nav aria-label="Main"><a href="index.html">Chronicle</a><a href="#my-hero">Hero Dashboard</a><a href="index.html#catalogue">Catalogue</a><a href="atlas.html">Atlas</a><a href="heraldry.html">Heraldry</a><a href="characters.html">Characters</a><a href="hall.html">Hall of Heroes</a><a href="passport.html">Passport</a><a href="index.html#deeds">Book of Deeds</a></nav><button class="gold small" id="topRedeem">Redeem a code</button></header>
 <main><section class="hero" id="home"><div class="hero-art guide-masthead"><div class="guide-title"><span class="eyebrow">KAOSTWINS × STORMFALL</span><span class="guide-crown" aria-hidden="true">♛</span><span class="guide-wordmark">FABLE</span><span class="guide-subtitle">THE KING'S DUE</span><span class="guide-rule"></span><span class="guide-label">THE COMPANION GUIDE</span><span class="guide-tagline">Quests, coin &amp; questionable decisions.</span></div></div><div class="hero-bottom"><div><span class="eyebrow">THE OFFICIAL PROJECT COMPANION · UNLISTED ALPHA</span><h1>Every deed has a price.</h1><p>Welcome to the companion guide for our unofficial FABLE RPG. Explore Albion, meet its people, record your discoveries and build a chronicle of your own adventure.</p></div><div class="actions"><a class="gold" href="#my-hero">Open Hero Dashboard</a><a class="outline" href="#catalogue">Grand Catalogue</a></div></div></section><section class="wrap gateway"><span class="eyebrow">THE WORLD BEYOND YOUR CHRONICLE</span><h2>Where will your story take you?</h2><div class="gateway-grid"><a href="atlas.html"><img alt="" src="assets/world/albion-map.webp"/><div><h3>Atlas of Albion</h3><p>Six regions, landmarks and places to explore.</p></div></a><a href="characters.html"><img alt="" src="assets/characters/char.prince-rupert.webp"/><div><h3>The People of Albion</h3><p>Meet 74 characters from the Crown, Guild, six regions and Stormfall's Blackroot expansion.</p></div></a><a href="passport.html"><img alt="" src="assets/world/env.storm.047.webp"/><div><h3>Travel Passport</h3><p>Record 13 journeys and questionable adventures.</p></div></a></div><p class="herald-intro"><a class="outline" href="heraldry.html">Explore the Heraldry of Albion · 45 crests</a><a class="creator-thanks-shortcut" href="#special-thanks">Meet the creators · Special Thanks</a></p></section>
