@@ -1,0 +1,54 @@
+name: Import Blood Feud website
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/blood-feud-import.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: blood-feud-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate and extract site
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import re
+          items = {}
+          code = {'blood-feud/index.html', 'blood-feud/style.css', 'blood-feud/archive.js', 'blood-feud/archive-data.js'}
+          archives = ['BloodFeud_Website_Skeleton.zip', 'BloodFeud_Artwork_Part_01.zip', 'BloodFeud_Artwork_Part_02.zip']
+          for archive in archives:
+              with ZipFile(archive) as z:
+                  for e in z.infolist():
+                      if e.filename in {'ASSET_MANIFEST.json', 'START_HERE.txt'}: continue
+                      assert not e.is_dir() and '..' not in PurePosixPath(e.filename).parts, e.filename
+                      assert e.filename in code or re.fullmatch(r'blood-feud/assets/[A-Za-z0-9_. -]+\.(webp|png|jpg|jpeg)', e.filename, re.I), e.filename
+                      assert e.filename not in items and 0 < e.file_size < 25_000_000, e.filename
+                      items[e.filename] = z.read(e)
+          assert code <= items.keys()
+          assert len(items) == 89, len(items)
+          for name, data in items.items():
+              target = Path(name)
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+          print('Validated and extracted', len(items), 'files.')
+          PY
+          node --check blood-feud/archive.js
+          node --check blood-feud/archive-data.js
+      - name: Commit isolated deployment branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "blood-feud-deploy-${GITHUB_RUN_ID}"
+          git add -- blood-feud
+          git commit -m "Deploy Blood Feud website and 85 artwork assets"
+          git push origin HEAD
