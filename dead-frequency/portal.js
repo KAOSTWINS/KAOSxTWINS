@@ -8,7 +8,7 @@ const storageKey = 'kaostwins.blackglass.album.v1';
 const savingPreference = storageKey + '.saving';
 const view = byId('view');
 const main = byId('content');
-const data = await getJSON('data.json').catch(() => null);
+const data = await getJSON('data.json?v=20261207-gallery37').catch(() => null);
 
 async function getJSON(path) {
   const response = await fetch(path, {cache:'no-cache'});
@@ -352,12 +352,30 @@ function mediaTile(record, folder, index) {
     + '" loading="lazy" decoding="async"></button><div class="tile-body"><h3>' + html(record.title) + '</h3></div></article>';
 }
 
+const restrictedGallery = [
+  {id:'echohide',title:'Echohide',category:'Class IV',alt:'Echohide field reference'},
+  {id:'borrowed',title:'Borrowed Men',category:'Class IV',alt:'Borrowed Man field reference'},
+  {id:'saints',title:'Hollow Saints',category:'Class IV',alt:'Hollow Saints field reference'},
+  {id:'mother',title:'Mother Below',category:'Class IV',alt:'Mother Below field reference'},
+  {id:'wearing',title:'Something Wearing Teo',category:'Restricted scenes',alt:'Artwork for Something Wearing Teo'},
+  {id:'scene-lacuna',title:'Project LACUNA',category:'Restricted scenes',alt:'Artwork for Project LACUNA'},
+  {id:'scene-fifth',title:'The Fifth Tower',category:'Restricted scenes',alt:'Artwork for The Fifth Tower'}
+];
+function galleryRecords() {
+  return [...data.gallery.map(record => ({...record,folder:'public'})),
+    ...(showSpoilers ? restrictedGallery.map(record => ({...record,folder:'restricted'})) : [])];
+}
 function gallery() {
-  const groups = ['All', ...new Set(data.gallery.map(x => x.category))];
-  return heading('From the reserve', 'The gallery.', 'Personnel snaps, places around the gorge and field photography.')
-    + '<div class="actions"><a class="button primary" href="#after-dark">After Dark · 18+ gallery ↗</a></div>'
-    + filters('gallery',groups) + '<div class="grid">' + data.gallery.map((record, index) => !filter.gallery || filter.gallery === 'All' || record.category === filter.gallery
-      ? mediaTile(record,'public',index) : '').join('') + '</div>';
+  const records = galleryRecords();
+  const groups = ['All', ...new Set(records.map(x => x.category))];
+  if (!groups.includes(filter.gallery)) filter.gallery = 'All';
+  const matches = records.filter(record => filter.gallery === 'All' || record.category === filter.gallery);
+  return heading('From the reserve', 'The gallery.', 'Meet the crew, explore all ten public wildlife species and discover scenes from the reserve.')
+    + '<div class="actions"><a class="button primary" href="#after-dark">After Dark · 18+ gallery ↗</a><a class="button outline" href="#guide">Open bestiary ↗</a>'
+    + (showSpoilers ? button('Hide restricted artwork','spoilers','off') : button('Reveal 7 restricted illustrations · story spoilers','spoilers','on')) + '</div>'
+    + '<p id="archive-status" role="status"></p><p class="caption">' + matches.length + ' of ' + records.length + ' illustrations · ' + (showSpoilers ? 'Includes Class IV creatures and restricted scenes.' : '30 public illustrations. 7 additional illustrations available with spoilers enabled.') + '</p>'
+    + filters('gallery',groups) + '<div class="grid">' + records.map((record,index) => filter.gallery === 'All' || record.category === filter.gallery
+      ? mediaTile(record,record.folder,index) : '').join('') + '</div>';
 }
 
 function afterDark() {
@@ -438,7 +456,7 @@ async function changeGate(action,on,trigger) {
     if (action === 'spoilers') {
       showSpoilers = false;
       filter = {};
-      location.hash = 'restricted';
+      if (currentRoute()[0] !== 'gallery') location.hash = 'restricted';
       render();
     } else {
       adultConfirmed = false;
@@ -473,9 +491,11 @@ async function changeGate(action,on,trigger) {
 }
 
 function launchLightbox(folder,index) {
-  const records = folder === 'after-dark' && adultConfirmed ? afterDarkIndex : data.gallery;
+  if (folder === 'after-dark' && !adultConfirmed) return;
+  if (folder === 'restricted' && !showSpoilers) return;
+  const records = folder === 'after-dark' ? afterDarkIndex : galleryRecords();
   const record = records[Number(index)];
-  if (!record) return;
+  if (!record || (folder !== 'after-dark' && record.folder !== folder)) return;
   byId('lightbox-title').textContent = record.title;
   byId('lightbox-art').alt = record.alt;
   byId('lightbox-art').src = 'assets/' + folder + '/' + record.id + '.webp';
