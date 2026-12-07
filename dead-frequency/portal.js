@@ -329,6 +329,22 @@ function restrictedPage(id) {
 }
 
 const afterDarkIndex = [];
+// Known-good gallery manifest: protects the expansion from a stale Pages/CDN response.
+const afterDarkRelease = [{"id":"teo","title":"Anchor after hours","alt":"Teo unwinds in his station with his rescue jacket open"},{"id":"ivo","title":"Moth at the piano","alt":"Ivo in an open linen shirt at the piano in Station 02"},{"id":"niall","title":"Ruckus off the clock","alt":"Niall relaxes in the warm red light of his lookout"},{"id":"tavi","title":"Postman between runs","alt":"Tavi sits back in his own softly lit quarters"},{"id":"tavi-reading","title":"An hour between deliveries","alt":"Tavi reading a paperback in lounge shorts in his Basecamp quarters"},{"id":"teo-twilight-washroom","title":"Teo · Twilight washroom","alt":"Teo, Twilight washroom in his off-duty quarters at Blackglass"},{"id":"ivo-reading-by-snowlight","title":"Ivo · Reading by snowlight","alt":"Ivo, Reading by snowlight in his off-duty quarters at Blackglass"},{"id":"niall-guitar-on-the-sofa","title":"Niall · Guitar on the sofa","alt":"Niall, Guitar on the sofa in his off-duty quarters at Blackglass"},{"id":"tavi-workshop-coffee","title":"Tavi · Workshop coffee","alt":"Tavi, Workshop coffee in his off-duty quarters at Blackglass"},{"id":"teo-midnight-blue-at-the-lookout","title":"Teo · Midnight blue","alt":"Teo, Midnight blue in his off-duty quarters at Blackglass"},{"id":"ivo-blue-hour-at-station-02","title":"Ivo · Blue hour","alt":"Ivo, Blue hour in his off-duty quarters at Blackglass"},{"id":"niall-laughing-after-a-workout","title":"Niall · After a workout","alt":"Niall, After a workout in his off-duty quarters at Blackglass"},{"id":"tavi-winter-sunrise","title":"Tavi · Winter sunrise","alt":"Tavi, Winter sunrise in his off-duty quarters at Blackglass"},{"id":"teo-indigo-winter-at-station-01","title":"Teo · Indigo winter","alt":"Teo, Indigo winter in his off-duty quarters at Blackglass"},{"id":"ivo-winter-light-by-the-bookcase","title":"Ivo · Winter light","alt":"Ivo, Winter light in his off-duty quarters at Blackglass"},{"id":"niall-crooked-grin-by-the-radio","title":"Niall · Crooked grin","alt":"Niall, Crooked grin in his off-duty quarters at Blackglass"},{"id":"tavi-basecamp-flannel","title":"Tavi · Basecamp flannel","alt":"Tavi, Basecamp flannel in his off-duty quarters at Blackglass"},{"id":"teo-moka-pot-morning","title":"Teo · Morning coffee","alt":"Teo, Morning coffee in his off-duty quarters at Blackglass"},{"id":"ivo-watering-ferns","title":"Ivo · Watering the ferns","alt":"Ivo, Watering the ferns in his off-duty quarters at Blackglass"},{"id":"teo-quiet-winter-rest","title":"Teo · Quiet winter rest","alt":"Teo, Quiet winter rest in his off-duty quarters at Blackglass"},{"id":"niall-winter-cabin-radio-rest","title":"Niall · Radio rest","alt":"Niall, Radio rest in his off-duty quarters at Blackglass"},{"id":"tavi-sleepy-basecamp-dawn","title":"Tavi · Sleepy dawn","alt":"Tavi, Sleepy dawn in his off-duty quarters at Blackglass"},{"id":"ivo-amber-bedside-corrected","title":"Ivo · Amber bedside","alt":"Ivo, Amber bedside in his off-duty quarters at Blackglass"}];
+const originalAfterDarkIds = new Set(["teo","ivo","niall","tavi","tavi-reading"]);
+async function loadAfterDark() {
+  let remote = [];
+  try {
+    const response = await fetch('after-dark.json?v=20261207-23', {cache:'no-store'});
+    if (response.ok) {
+      const value = await response.json();
+      if (Array.isArray(value)) remote = value.filter(x => x && typeof x.id === 'string' && /^[a-z0-9-]+$/.test(x.id) && typeof x.title === 'string');
+    }
+  } catch { /* Use the verified release manifest if the network is unavailable. */ }
+  const merged = new Map(afterDarkRelease.map(x => [x.id,x]));
+  for (const record of remote) merged.set(record.id,record);
+  return [...merged.values()].sort((a,b) => Number(originalAfterDarkIds.has(a.id)) - Number(originalAfterDarkIds.has(b.id)));
+}
 function mediaTile(record, folder, index) {
   const path = 'assets/' + folder + '/' + record.id + '.webp';
   return '<article class="tile"><button class="media-button" type="button" data-action="lightbox" data-value="' + index
@@ -351,7 +367,7 @@ function afterDark() {
       + '<p id="adult-status" role="status"></p>';
   }
   return heading('Off duty · 18+', 'After Dark.', 'A little time away from the radio.')
-    + '<div class="toolbar">' + button('Leave After Dark','adult','off') + '<span class="caption">' + afterDarkIndex.length + ' off-duty portraits</span></div>'
+    + '<div class="toolbar">' + button('Leave After Dark','adult','off') + '<span class="caption">' + afterDarkIndex.length + ' off-duty portraits · New additions first</span></div>'
     + '<div class="grid">' + afterDarkIndex.map((record,index) => mediaTile(record,'after-dark',index)).join('') + '</div>';
 }
 
@@ -442,7 +458,7 @@ async function changeGate(action,on,trigger) {
       restricted = records;
       showSpoilers = true;
     } else {
-      const records = await getJSON('after-dark.json');
+      const records = await loadAfterDark();
       if (now !== routeVersion) return;
       if (!Array.isArray(records) || records.length === 0) throw new Error('Gallery index unavailable.');
       afterDarkIndex.splice(0, afterDarkIndex.length, ...records);
