@@ -8,7 +8,7 @@ const storageKey = 'kaostwins.blackglass.album.v1';
 const savingPreference = storageKey + '.saving';
 const view = byId('view');
 const main = byId('content');
-const data = await getJSON('data.json?v=20261207-gallery37').catch(() => null);
+const data = await getJSON('data.json?v=20261207-creatures14').catch(() => null);
 
 async function getJSON(path) {
   const response = await fetch(path, {cache:'no-cache'});
@@ -363,17 +363,17 @@ const restrictedGallery = [
 ];
 function galleryRecords() {
   return [...data.gallery.map(record => ({...record,folder:'public'})),
-    ...(showSpoilers ? restrictedGallery.map(record => ({...record,folder:'restricted'})) : [])];
+    ...restrictedGallery.filter(record => record.category === 'Class IV' || showSpoilers).map(record => ({...record,folder:'restricted'}))];
 }
 function gallery() {
   const records = galleryRecords();
   const groups = ['All', ...new Set(records.map(x => x.category))];
   if (!groups.includes(filter.gallery)) filter.gallery = 'All';
   const matches = records.filter(record => filter.gallery === 'All' || record.category === filter.gallery);
-  return heading('From the reserve', 'The gallery.', 'Meet the crew, explore all ten public wildlife species and discover scenes from the reserve.')
+  return heading('From the reserve', 'The gallery.', 'Meet the crew, explore all fourteen creature types, and discover scenes from the reserve. Class IV photographs are visible; classified story records remain optional.')
     + '<div class="actions"><a class="button primary" href="#after-dark">After Dark · 18+ gallery ↗</a><a class="button outline" href="#guide">Open bestiary ↗</a>'
-    + (showSpoilers ? button('Hide restricted artwork','spoilers','off') : button('Reveal 7 restricted illustrations · story spoilers','spoilers','on')) + '</div>'
-    + '<p id="archive-status" role="status"></p><p class="caption">' + matches.length + ' of ' + records.length + ' illustrations · ' + (showSpoilers ? 'Includes Class IV creatures and restricted scenes.' : '30 public illustrations. 7 additional illustrations available with spoilers enabled.') + '</p>'
+    + (showSpoilers ? button('Hide restricted artwork','spoilers','off') : button('Reveal 3 classified scene illustrations · story spoilers','spoilers','on')) + '</div>'
+    + '<p id="archive-status" role="status"></p><p class="caption">' + matches.length + ' of ' + records.length + ' illustrations · ' + (showSpoilers ? 'Includes Class IV creatures and restricted scenes.' : '34 public illustrations, including all 14 creature types. 3 classified scene illustrations available with spoilers enabled.') + '</p>'
     + filters('gallery',groups) + '<div class="grid">' + records.map((record,index) => filter.gallery === 'All' || record.category === filter.gallery
       ? mediaTile(record,record.folder,index) : '').join('') + '</div>';
 }
@@ -492,10 +492,10 @@ async function changeGate(action,on,trigger) {
 
 function launchLightbox(folder,index) {
   if (folder === 'after-dark' && !adultConfirmed) return;
-  if (folder === 'restricted' && !showSpoilers) return;
   const records = folder === 'after-dark' ? afterDarkIndex : galleryRecords();
   const record = records[Number(index)];
   if (!record || (folder !== 'after-dark' && record.folder !== folder)) return;
+  if (folder === 'restricted' && record.category !== 'Class IV' && !showSpoilers) return;
   byId('lightbox-title').textContent = record.title;
   byId('lightbox-art').alt = record.alt;
   byId('lightbox-art').src = 'assets/' + folder + '/' + record.id + '.webp';
