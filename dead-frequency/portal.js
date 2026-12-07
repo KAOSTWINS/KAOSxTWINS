@@ -5,12 +5,13 @@ const html = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
 const storageKey = 'kaostwins.blackglass.album.v1';
+const savingPreference = storageKey + '.saving';
 const view = byId('view');
 const main = byId('content');
 const data = await getJSON('data.json').catch(() => null);
 
 async function getJSON(path) {
-  const response = await fetch(path);
+  const response = await fetch(path, {cache:'no-cache'});
   if (!response.ok) throw new Error('The file could not be reached.');
   return response.json();
 }
@@ -18,8 +19,9 @@ async function getJSON(path) {
 function storedProgress() {
   try {
     const record = JSON.parse(localStorage.getItem(storageKey));
+    const enabled = localStorage.getItem(savingPreference) !== 'off';
     return record?.enabled && record.earned && typeof record.earned === 'object'
-      ? { enabled: true, earned: record.earned, shift: readShift(record) } : { enabled: false, earned: {}, shift: newShift() };
+      ? { enabled, earned: record.earned, shift: readShift(record) } : { enabled, earned: {}, shift: newShift() };
   } catch {
     return { enabled: false, earned: {}, shift: newShift() };
   }
@@ -273,20 +275,28 @@ const rewards = [
   ['Signal lost',['signal'],true]
 ];
 
+function acquisitionRoute(id) {
+  if (id.startsWith('crew-')) return '#personnel/' + id.slice(5);
+  if (id.startsWith('species-')) return '#guide/' + id.slice(8);
+  return ({keys:'#induction',mug:'#personnel/teo',notebook:'#personnel/ivo',route:'#map/base',spoon:'#map/three',jam:'#induction',daisy:'#personnel/tavi',princess:'#guide/bristlehart',letter:'#map/alder',crystal:'#induction',bloom:'#guide/bellmoth',nursery:'#map/nursery',verdict:'#scenes/custody',signal:'#restricted/fifth'})[id] || '#fieldwatch';
+}
+
 function album() {
   const cards = catalogue();
   const earned = updateCount();
   const sets = ['All', ...new Set(cards.map(x => x.set))];
   const rows = cards.filter(x => !filter.album || filter.album === 'All' || x.set === filter.album);
   const activeRewards = rewards.filter(([, , spoiler]) => !spoiler || showSpoilers);
-  return heading('Keeper’s log', 'Field collection.', 'Everything you find during your shift goes here. Open an entry or follow its acquisition clue.')
+  return heading('Keeper’s log', 'Field collection.', 'Explore Blackglass to earn illustrated cards. Select a locked card’s clue to go directly to its discovery location.')
+    + '<div class="actions"><a class="button primary" href="#induction">Start collecting at Station 04</a><a class="button outline" href="#personnel">Meet the crew</a><a class="button outline" href="#guide">Discover wildlife</a></div>'
     + '<p class="island"><a class="text-link" href="#second-shift/log">Second shift field stamps · ' + progress.shift.stamps.length + ' of 3</a></p>'
     + '<section class="panel"><p><strong>' + earned + ' of ' + cards.length + '</strong> visible cards collected</p>'
     + '<progress class="progress" aria-label="Collection progress" value="' + earned + '" max="' + cards.length + '"></progress>'
     + '<div class="rewards">' + activeRewards.map(([title,ids]) => '<span class="badge">' + (ids.every(id => Object.hasOwn(progress.earned,id)) ? '✓ ' : '○ ') + html(title) + '</span>').join('')
     + '</div><div class="actions">' + button(progress.enabled ? 'Turn off device saving' : 'Save progress on this device','persist')
     + button('Export visible progress','export') + button('Reset collection','reset') + '</div><p class="caption">'
-    + (progress.enabled ? 'Progress is saved to this browser.' : 'Progress lasts for this session. Enable device saving to keep it across visits.') + '</p></section>'
+    + (progress.enabled ? 'Progress is saved automatically in this browser. No account needed.' : 'Progress lasts for this session. Enable device saving to keep it across visits.') + '</p>'
+    + (showSpoilers ? '<p class="caption">All 32 cards are visible.</p>' : '<p class="caption">26 public cards · 6 additional cards in the <a class="text-link" href="#restricted">Restricted Archive</a>.</p>') + '</section>'
     + filters('album',sets) + '<div class="grid album-grid">' + rows.map(card => {
       const when = progress.earned[card.id];
       const unlocked = Object.hasOwn(progress.earned, card.id);
@@ -294,7 +304,9 @@ function album() {
       return '<article class="card-face ' + rarity + (unlocked ? '' : ' locked') + '"><p class="eyebrow">' + html(card.set) + ' · ' + html(card.rarity) + '</p>'
         + (unlocked && collectibleArt[card.id] ? '<img class="collectible-art" src="' + html(collectibleArt[card.id]) + '" alt="' + html(card.title + ' collectible card') + '" loading="lazy" decoding="async">' : '<div class="field-empty" aria-hidden="true">' + (unlocked ? '✦' : '◇') + '</div>')
         + '<div><h3>' + html(card.title) + '</h3><p>' + html(unlocked ? card.flavour : card.rule) + '</p><small>'
-        + (unlocked ? 'Collected · ' + html(new Date(when).toLocaleDateString()) : 'Locked') + '</small></div></article>';
+        + (unlocked ? 'Collected · ' + html(new Date(when).toLocaleDateString()) : 'Locked') + '</small>'
+        + (!unlocked ? '<div class="actions"><a class="button outline" href="' + html(acquisitionRoute(card.id)) + '">Follow clue ↗</a></div>' : '')
+        + '</div></article>';
     }).join('') + '</div>';
 }
 
@@ -327,6 +339,7 @@ function mediaTile(record, folder, index) {
 function gallery() {
   const groups = ['All', ...new Set(data.gallery.map(x => x.category))];
   return heading('From the reserve', 'The gallery.', 'Personnel snaps, places around the gorge and field photography.')
+    + '<div class="actions"><a class="button primary" href="#after-dark">After Dark · 18+ gallery ↗</a></div>'
     + filters('gallery',groups) + '<div class="grid">' + data.gallery.map((record, index) => !filter.gallery || filter.gallery === 'All' || record.category === filter.gallery
       ? mediaTile(record,'public',index) : '').join('') + '</div>';
 }
@@ -338,7 +351,7 @@ function afterDark() {
       + '<p id="adult-status" role="status"></p>';
   }
   return heading('Off duty · 18+', 'After Dark.', 'A little time away from the radio.')
-    + '<div class="toolbar">' + button('Leave After Dark','adult','off') + '</div>'
+    + '<div class="toolbar">' + button('Leave After Dark','adult','off') + '<span class="caption">' + afterDarkIndex.length + ' off-duty portraits</span></div>'
     + '<div class="grid">' + afterDarkIndex.map((record,index) => mediaTile(record,'after-dark',index)).join('') + '</div>';
 }
 
@@ -431,7 +444,8 @@ async function changeGate(action,on,trigger) {
     } else {
       const records = await getJSON('after-dark.json');
       if (now !== routeVersion) return;
-      afterDarkIndex.push(...records);
+      if (!Array.isArray(records) || records.length === 0) throw new Error('Gallery index unavailable.');
+      afterDarkIndex.splice(0, afterDarkIndex.length, ...records);
       adultConfirmed = true;
     }
     render({moveFocus:true});
@@ -514,6 +528,7 @@ if (data) {
         break;
       case 'persist':
         progress.enabled = !progress.enabled;
+        try { localStorage.setItem(savingPreference, progress.enabled ? 'on' : 'off'); } catch { /* Storage is unavailable. */ }
         if (progress.enabled) {
           if (persist()) announce('Progress will be saved on this device.');
         } else {
