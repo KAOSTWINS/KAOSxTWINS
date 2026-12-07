@@ -8,7 +8,7 @@ const storageKey = 'kaostwins.blackglass.album.v1';
 const savingPreference = storageKey + '.saving';
 const view = byId('view');
 const main = byId('content');
-const data = await getJSON('data.json?v=20261207-creatures14').catch(() => null);
+const data = await getJSON('data.json?v=20261207-play').catch(() => null);
 
 async function getJSON(path) {
   const response = await fetch(path, {cache:'no-cache'});
@@ -235,7 +235,7 @@ function scenesPage(id) {
       + (image(scene.art, 'Blackglass artwork for ' + scene.title) || '<div class="field-empty">OPENING BRIEF</div>') + '</div>'
       + '<div class="panel"><p class="kicker">' + html(scene.mood) + '</p><h1>' + html(scene.title) + '</h1><p>' + html(scene.cast) + '</p><p class="lead">' + html(scene.hook) + '</p>'
       + (id === 'custody' ? '<div class="actions">' + earnButton('verdict','Read the custody verdict') + '</div>' : '')
-      + (data.botUrl ? '<div class="actions"><a class="button primary" href="' + html(scene.url || data.botUrl) + '">Open in Dreamjourney</a></div>' : '') + '</div></article>';
+      + (data.botUrl ? '<div class="actions"><a class="button primary" href="' + html(scene.url || data.botUrl) + '">' + (scene.url ? 'Play this scene' : 'Open bot on Dreamjourney') + '</a></div>' : '') + '</div></article>';
   }
   const options = ['All', ...new Set(scenes.map(record => record.mood))];
   const rows = scenes.filter(x => !filter.scenes || filter.scenes === 'All' || x.mood === filter.scenes);
@@ -511,7 +511,7 @@ if (data) {
   byId('home-crew').innerHTML = crewTiles();
   if (data.botUrl) {
     byId('apply').href = data.botUrl;
-    byId('apply').textContent = 'Apply for Station 04';
+    byId('apply').textContent = 'Play on Dreamjourney';
   }
   byId('menu-button').addEventListener('click', () => toggleMenu(!byId('navigation').classList.contains('open')));
   byId('navigation').addEventListener('click', event => {
