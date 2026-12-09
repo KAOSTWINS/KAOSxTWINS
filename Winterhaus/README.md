@@ -1,20 +1,17 @@
-# Winterhaus companion site | KAOSTWINS
+# Winterhaus · Expanded album
 
-A standalone static website made from the curated Website Assets pack. No private lorebook, original archive or Discord stickers are published by this build.
+Replace the contents of the existing `Winterhaus/` folder in the repository, preserving paths and case. The homepage already links to `Winterhaus/`.
 
-## Install
-Copy the entire `Winterhaus/` directory into the desired GitHub Pages publishing root (or place its contents in the existing Winterhaus directory). Preserve relative asset paths and filename case. Serve via HTTP; opening index.html directly may block JSON loading. For local development run `python -m http.server 8000` from the parent directory and open `/Winterhaus/`.
+The original site interactions, archive posts and room art are retained. Album images load on demand; the viewer supports native aspect ratios. Costume outtakes are optional, and alternate artwork is not story canon.
 
-## Before publishing
-1. Set `playUrl` in `content.json` to the verified Season’s Cheatings DreamJourney listing URL. Both play links are disabled until it is set.
-2. Link to `Winterhaus/` from the existing KAOSTWINS navigation/card if appropriate.
-3. On the published path, test the envelope and four RSVPs, four keepsakes, five room buttons and hotspots in day/night modes, four timeline ribbons, four allegations, place-card turn, gallery dismissal and both Play buttons. Check mobile viewport and reduced-motion mode. The browser environment used for this build blocked local HTTP and file navigation, so full visual and interaction validation is still required.
+The live DreamJourney URL is still unset; set `playUrl` in `content.json` when available. No private lorebook is included. The separate Christmas elf costume images could not be located and are not included.
 
-## Files
-- `index.html`, `site.css`, `site.js`: page and interactions
-- `content.json`: supplied story copy and live listing link
-- `assets.json`: supplied asset manifest
-- `theme.css`: supplied palette and component styles
-- `assets/`: curated runtime art only
-
-Validation performed: JavaScript syntax, JSON parsing, 81 asset manifest paths and file existence. All supplied assets and copy retained. Room labels and short transitional captions added for navigation. No external libraries or network services required beyond the optional DreamJourney link.
+Album counts:
+- dark: 6
+- morning: 2
+- portraits: 11
+- sad: 17
+- maids: 5
+- moments: 9
+- locations: 9
+- editorial: 6

@@ -532,5 +532,257 @@
     "width": 1122,
     "height": 1402,
     "alt": "Laurence — After Dark portrait at Winterhaus."
+  },
+  "after-dark/rory-boxers-v1": {
+    "path": "assets/after-dark/rory-boxers-v1.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Rory · first portrait"
+  },
+  "after-dark/rory-boxers-v2": {
+    "path": "assets/after-dark/rory-boxers-v2.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Rory · alternate portrait"
+  },
+  "heartbreak/saskia-at-table-early": {
+    "path": "assets/heartbreak/saskia-at-table-early.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Saskia At Table Early"
+  },
+  "heartbreak/saskia-after-blackout-early": {
+    "path": "assets/heartbreak/saskia-after-blackout-early.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Saskia After Blackout Early"
+  },
+  "heartbreak/saskia-empty-chair-painterly-alternate": {
+    "path": "assets/heartbreak/saskia-empty-chair-painterly-alternate.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Saskia Empty Chair Painterly Alternate"
+  },
+  "heartbreak/rory-recipe-painterly-alternate": {
+    "path": "assets/heartbreak/rory-recipe-painterly-alternate.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Rory Recipe Painterly Alternate"
+  },
+  "costumes/shy-ginger-maid-by-the-fire": {
+    "path": "assets/costumes/shy-ginger-maid-by-the-fire.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Rory · shy maid portrait"
+  },
+  "costumes/blushing-holiday-maid-portrait": {
+    "path": "assets/costumes/blushing-holiday-maid-portrait.webp",
+    "width": 1055,
+    "height": 1490,
+    "alt": "Jihan · maid portrait"
+  },
+  "costumes/flustered-maid-in-a-candlelit-library": {
+    "path": "assets/costumes/flustered-maid-in-a-candlelit-library.webp",
+    "width": 1055,
+    "height": 1490,
+    "alt": "Laurence · maid portrait"
+  },
+  "costumes/sultry-holiday-lounge-portrait": {
+    "path": "assets/costumes/sultry-holiday-lounge-portrait.webp",
+    "width": 1199,
+    "height": 1312,
+    "alt": "Iker · maid portrait"
+  },
+  "costumes/festive-lodge-maid-squad": {
+    "path": "assets/costumes/festive-lodge-maid-squad.webp",
+    "width": 1199,
+    "height": 1312,
+    "alt": "The four guests · maid group portrait"
+  },
+  "bonus/saskia-laurence-lounge": {
+    "path": "assets/bonus/saskia-laurence-lounge.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Saskia and Laurence · lounge"
+  },
+  "bonus/fireside-group": {
+    "path": "assets/bonus/fireside-group.webp",
+    "width": 1774,
+    "height": 887,
+    "alt": "The guests · fireside group"
+  },
+  "bonus/christmas-dinner": {
+    "path": "assets/bonus/christmas-dinner.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Christmas dinner at the chalet"
+  },
+  "bonus/conversation": {
+    "path": "assets/bonus/conversation.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "A conversation in the chalet"
+  },
+  "bonus/winter-evening": {
+    "path": "assets/bonus/winter-evening.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Winterhaus · winter evening"
+  },
+  "bonus/bar-argument": {
+    "path": "assets/bonus/bar-argument.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Laurence and Iker · bar conversation"
+  },
+  "bonus/rory-london": {
+    "path": "assets/bonus/rory-london.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Rory · rainy London street"
+  },
+  "bonus/iker-night-out": {
+    "path": "assets/bonus/iker-night-out.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Iker · evening out"
+  },
+  "bonus/window-bedroom": {
+    "path": "assets/bonus/window-bedroom.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "A quiet bedroom overlooking the snow"
+  },
+  "bonus/great-room": {
+    "path": "assets/bonus/great-room.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Christmas lights in the great room"
+  },
+  "bonus/jihan-library": {
+    "path": "assets/bonus/jihan-library.webp",
+    "width": 1182,
+    "height": 1330,
+    "alt": "Jihan · candlelit library"
+  },
+  "bonus/laurence-letter": {
+    "path": "assets/bonus/laurence-letter.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Laurence · the letter"
+  },
+  "bonus/jihan-angry": {
+    "path": "assets/bonus/jihan-angry.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Jihan · fireside frustration"
+  },
+  "bonus/jihan-formal": {
+    "path": "assets/bonus/jihan-formal.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Jihan · formal portrait"
+  },
+  "bonus/iker-whiskey": {
+    "path": "assets/bonus/iker-whiskey.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Iker · fireside frustration"
+  },
+  "bonus/dinner-heartbreak": {
+    "path": "assets/bonus/dinner-heartbreak.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "An awkward Christmas dinner"
+  },
+  "bonus/rory-fireside": {
+    "path": "assets/bonus/rory-fireside.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Rory · holding the biscuits"
+  },
+  "bonus/rory-biscuits": {
+    "path": "assets/bonus/rory-biscuits.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Rory · the biscuit tin"
+  },
+  "bonus/holiday-confrontation": {
+    "path": "assets/bonus/holiday-confrontation.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "The confrontation · alternative framing"
+  },
+  "bonus/iker-charm": {
+    "path": "assets/bonus/iker-charm.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Iker · sarcastic charm"
+  },
+  "bonus/laurence-invitation": {
+    "path": "assets/bonus/laurence-invitation.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Laurence · invitation in hand"
+  },
+  "bonus/rory-tearful": {
+    "path": "assets/bonus/rory-tearful.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Rory · Christmas memories"
+  },
+  "bonus/guest-arrival": {
+    "path": "assets/bonus/guest-arrival.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "The arrival · ensemble scene"
+  },
+  "bonus/jihan-design": {
+    "path": "assets/bonus/jihan-design.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Jihan · couture sketches"
+  },
+  "bonus/christmas-confrontation": {
+    "path": "assets/bonus/christmas-confrontation.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "The confrontation · Christmas gathering"
+  },
+  "bonus/editorial-jihan": {
+    "path": "assets/bonus/editorial-jihan.webp",
+    "width": 1087,
+    "height": 1536,
+    "alt": "Jihan · alternate character artwork"
+  },
+  "bonus/editorial-laurence": {
+    "path": "assets/bonus/editorial-laurence.webp",
+    "width": 1087,
+    "height": 1536,
+    "alt": "Laurence · alternate character artwork"
+  },
+  "bonus/editorial-iker": {
+    "path": "assets/bonus/editorial-iker.webp",
+    "width": 1087,
+    "height": 1536,
+    "alt": "Iker · alternate character artwork"
+  },
+  "bonus/editorial-saskia": {
+    "path": "assets/bonus/editorial-saskia.webp",
+    "width": 1087,
+    "height": 1536,
+    "alt": "Saskia · alternate character artwork"
+  },
+  "bonus/editorial-rory": {
+    "path": "assets/bonus/editorial-rory.webp",
+    "width": 1087,
+    "height": 1536,
+    "alt": "Rory · alternate character artwork"
+  },
+  "bonus/editorial-ensemble": {
+    "path": "assets/bonus/editorial-ensemble.webp",
+    "width": 1087,
+    "height": 1536,
+    "alt": "Ensemble · alternate character artwork"
   }
 }

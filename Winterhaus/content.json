@@ -83,5 +83,88 @@
       "date": "11 October 2026",
       "caption": "He still has my bookmark."
     }
-  ]
+  ],
+  "albumCollections": {
+    "dark": [
+      "after-dark/rory",
+      "after-dark/jihan",
+      "after-dark/iker",
+      "after-dark/laurence",
+      "after-dark/rory-boxers-v1",
+      "after-dark/rory-boxers-v2"
+    ],
+    "morning": [
+      "morning/rory",
+      "morning/jihan"
+    ],
+    "portraits": [
+      "guests/rory",
+      "guests/jihan",
+      "guests/iker",
+      "guests/laurence",
+      "bonus/jihan-library",
+      "bonus/jihan-angry",
+      "bonus/jihan-formal",
+      "bonus/iker-whiskey",
+      "bonus/iker-charm",
+      "bonus/laurence-invitation",
+      "bonus/jihan-design"
+    ],
+    "sad": [
+      "heartbreak/rory",
+      "heartbreak/rory-recipe",
+      "heartbreak/jihan",
+      "heartbreak/iker",
+      "heartbreak/laurence",
+      "host/empty-chair",
+      "host/after-blackout",
+      "heartbreak/saskia-at-table-early",
+      "heartbreak/saskia-after-blackout-early",
+      "heartbreak/saskia-empty-chair-painterly-alternate",
+      "heartbreak/rory-recipe-painterly-alternate",
+      "bonus/rory-london",
+      "bonus/laurence-letter",
+      "bonus/dinner-heartbreak",
+      "bonus/rory-fireside",
+      "bonus/rory-biscuits",
+      "bonus/rory-tearful"
+    ],
+    "maids": [
+      "costumes/shy-ginger-maid-by-the-fire",
+      "costumes/blushing-holiday-maid-portrait",
+      "costumes/flustered-maid-in-a-candlelit-library",
+      "costumes/sultry-holiday-lounge-portrait",
+      "costumes/festive-lodge-maid-squad"
+    ],
+    "moments": [
+      "bonus/saskia-laurence-lounge",
+      "bonus/fireside-group",
+      "bonus/christmas-dinner",
+      "bonus/conversation",
+      "bonus/bar-argument",
+      "bonus/iker-night-out",
+      "bonus/holiday-confrontation",
+      "bonus/guest-arrival",
+      "bonus/christmas-confrontation"
+    ],
+    "locations": [
+      "estate/exterior",
+      "estate/confrontation",
+      "stories/rory",
+      "stories/jihan",
+      "stories/iker",
+      "stories/laurence",
+      "bonus/winter-evening",
+      "bonus/window-bedroom",
+      "bonus/great-room"
+    ],
+    "editorial": [
+      "bonus/editorial-jihan",
+      "bonus/editorial-laurence",
+      "bonus/editorial-iker",
+      "bonus/editorial-saskia",
+      "bonus/editorial-rory",
+      "bonus/editorial-ensemble"
+    ]
+  }
 }
