@@ -43,3 +43,8 @@
 
 /* Direct collection access: static markup works even before scripts load. */
 .private-total{color:#dfb77a;font-weight:700;letter-spacing:.06em;font-size:.85rem}.private-collection-nav{max-width:1250px;margin:1rem auto 1.5rem;display:flex;flex-wrap:wrap;gap:.65rem}.private-collection-nav a{border:1px solid #ac8552;padding:.6rem .85rem;border-radius:4px;text-decoration:none;background:#1d2538;color:#fff5e4;font-size:.85rem}.private-collection-nav a span{color:#dfb77a;margin-left:.4rem}.static-gallery-link{display:block;min-width:0;border:1px solid #776047;border-radius:5px;background:#101e38;color:#fff5e4;text-decoration:none;overflow:hidden}.static-gallery-link:hover,.private-collection-nav a:hover{border-color:#dfb77a}.static-gallery-link:focus-visible{outline:3px solid #dfb77a;outline-offset:3px}.after-dark .album-collection-card{scroll-margin-top:5rem}.after-dark .album-collection-card[open] .album-cover{display:none}.after-dark .album-collection-card[open] .album-meta{min-height:0}
+
+/* Gallery sizing: intrinsic proportions at responsive width, never the source pixel height. */
+.album-collection-card .gallery-grid{align-items:start;grid-auto-rows:auto}
+.album-collection-card .gallery-grid > :is(a,button){align-self:start;height:auto;min-height:0;max-height:none;padding:0}
+.album-collection-card .gallery-grid img,.album-collection-card.portrait-gallery .gallery-grid img{display:block;width:100%;max-width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain}
