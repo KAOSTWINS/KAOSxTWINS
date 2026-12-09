@@ -1,0 +1,536 @@
+{
+  "brand/invitation-cover": {
+    "path": "assets/brand/invitation-cover.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "A torn navy envelope reveals the Winterhaus invitation and four signed RSVPs."
+  },
+  "brand/ensemble": {
+    "path": "assets/brand/ensemble.webp",
+    "width": 1254,
+    "height": 1254,
+    "alt": "The four guests beneath Christmas lights outside Winterhaus."
+  },
+  "estate/exterior": {
+    "path": "assets/estate/exterior.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "The chalet at blue hour with lanterns along the snow-covered steps."
+  },
+  "estate/confrontation": {
+    "path": "assets/estate/confrontation.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Laurence and Iker compare messages while Saskia tries to explain."
+  },
+  "guests/rory": {
+    "path": "assets/guests/rory.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Freckled Rory with his copper hair tied back and a small smile."
+  },
+  "guests/laurence": {
+    "path": "assets/guests/laurence.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Laurence in ivory knitwear in warm window light."
+  },
+  "stories/rory": {
+    "path": "assets/stories/rory.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Rory calls his mum beside the packed bag in the mudroom."
+  },
+  "stories/jihan": {
+    "path": "assets/stories/jihan.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Jihan folds tissue over the outfit he made for Saskia."
+  },
+  "stories/iker": {
+    "path": "assets/stories/iker.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Iker looks at a family photo from Valencia."
+  },
+  "stories/laurence": {
+    "path": "assets/stories/laurence.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Laurence opens the ring box by candlelight."
+  },
+  "heartbreak/rory": {
+    "path": "assets/heartbreak/rory.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Rory rests a finger on his father's recipe, eyes sore from crying."
+  },
+  "heartbreak/rory-recipe": {
+    "path": "assets/heartbreak/rory-recipe.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Rory breaks down in the kitchen over his father's handwritten recipe."
+  },
+  "heartbreak/jihan": {
+    "path": "assets/heartbreak/jihan.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Jihan holds the embroidered gift against his chest."
+  },
+  "heartbreak/iker": {
+    "path": "assets/heartbreak/iker.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Iker cries after the call home ends."
+  },
+  "heartbreak/laurence": {
+    "path": "assets/heartbreak/laurence.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Laurence sits beside the open engagement ring box."
+  },
+  "host/empty-chair": {
+    "path": "assets/host/empty-chair.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Saskia cries at the still-set dinner table."
+  },
+  "host/after-blackout": {
+    "path": "assets/host/after-blackout.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "Saskia sits on the rug beside the sofa."
+  },
+  "morning/rory": {
+    "path": "assets/morning/rory.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Rory sits on the bed in tartan boxers, his copper hair loose."
+  },
+  "morning/jihan": {
+    "path": "assets/morning/jihan.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Jihan rests against his pillow with his long black hair loose."
+  },
+  "morning/iker": {
+    "path": "assets/morning/iker.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Iker stands by the window in burgundy boxers, arm tattoos visible."
+  },
+  "morning/laurence": {
+    "path": "assets/morning/laurence.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Laurence in striped boxers beside the writing desk."
+  },
+  "guests/jihan": {
+    "path": "assets/guests/jihan.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Jihan in black silk, with long black hair and a lip ring."
+  },
+  "guests/iker": {
+    "path": "assets/guests/iker.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Iker with dark curls, gold hoops and a crooked smile."
+  },
+  "guests/saskia": {
+    "path": "assets/guests/saskia.webp",
+    "width": 696,
+    "height": 721,
+    "alt": "Saskia Voss, in burgundy, looking up from her Christmas preparations."
+  },
+  "brand/animated-cover": {
+    "path": "assets/brand/cover.gif",
+    "width": 512,
+    "height": 512,
+    "alt": "The four boyfriends beneath blinking Christmas lights and falling snow."
+  },
+  "estate/directory": {
+    "path": "assets/estate/directory.webp",
+    "width": 1774,
+    "height": 476,
+    "alt": "Engraved cutaway of Winterhaus with five rooms."
+  },
+  "invitation/place-card": {
+    "path": "assets/invitation/place-card.webp",
+    "width": 1774,
+    "height": 407,
+    "alt": "Blank ivory place card sealed in cherry red."
+  },
+  "invitation/place-card-mobile": {
+    "path": "assets/invitation/place-card-mobile.webp",
+    "width": 651,
+    "height": 407,
+    "alt": "Blank ivory place card sealed in cherry red."
+  },
+  "invitation/sealed": {
+    "path": "assets/invitation/sealed.webp",
+    "width": 1774,
+    "height": 441,
+    "alt": "Midnight-blue envelope sealed in red wax on the snow."
+  },
+  "invitation/sealed-mobile": {
+    "path": "assets/invitation/sealed-mobile.webp",
+    "width": 705,
+    "height": 441,
+    "alt": "Midnight-blue envelope sealed in red wax on the snow."
+  },
+  "invitation/open": {
+    "path": "assets/invitation/open.webp",
+    "width": 1774,
+    "height": 442,
+    "alt": "Opened envelope with ivory stationery in the snow."
+  },
+  "invitation/open-mobile": {
+    "path": "assets/invitation/open-mobile.webp",
+    "width": 707,
+    "height": 442,
+    "alt": "Opened envelope with ivory stationery in the snow."
+  },
+  "rooms/mudroom-day": {
+    "path": "assets/rooms/mudroom-day.webp",
+    "width": 1774,
+    "height": 441,
+    "alt": "Suitcases and winter coats beside the snowy entrance."
+  },
+  "rooms/mudroom-day-mobile": {
+    "path": "assets/rooms/mudroom-day-mobile.webp",
+    "width": 639,
+    "height": 441,
+    "alt": "Suitcases and winter coats beside the snowy entrance."
+  },
+  "rooms/mudroom-night": {
+    "path": "assets/rooms/mudroom-night.webp",
+    "width": 1774,
+    "height": 442,
+    "alt": "Lantern light picks out boots beside the dark door."
+  },
+  "rooms/mudroom-night-mobile": {
+    "path": "assets/rooms/mudroom-night-mobile.webp",
+    "width": 640,
+    "height": 442,
+    "alt": "Lantern light picks out boots beside the dark door."
+  },
+  "rooms/great-room-day": {
+    "path": "assets/rooms/great-room-day.webp",
+    "width": 1774,
+    "height": 441,
+    "alt": "Tree and hearth in the double-height great room."
+  },
+  "rooms/great-room-day-mobile": {
+    "path": "assets/rooms/great-room-day-mobile.webp",
+    "width": 639,
+    "height": 441,
+    "alt": "Tree and hearth in the double-height great room."
+  },
+  "rooms/great-room-night": {
+    "path": "assets/rooms/great-room-night.webp",
+    "width": 1774,
+    "height": 442,
+    "alt": "The great room lit by the fire after dark."
+  },
+  "rooms/great-room-night-mobile": {
+    "path": "assets/rooms/great-room-night-mobile.webp",
+    "width": 640,
+    "height": 442,
+    "alt": "The great room lit by the fire after dark."
+  },
+  "rooms/kitchen-day": {
+    "path": "assets/rooms/kitchen-day.webp",
+    "width": 1774,
+    "height": 441,
+    "alt": "Copper pans and a recipe book in the chalet kitchen."
+  },
+  "rooms/kitchen-day-mobile": {
+    "path": "assets/rooms/kitchen-day-mobile.webp",
+    "width": 639,
+    "height": 441,
+    "alt": "Copper pans and a recipe book in the chalet kitchen."
+  },
+  "rooms/kitchen-night": {
+    "path": "assets/rooms/kitchen-night.webp",
+    "width": 1774,
+    "height": 442,
+    "alt": "Candlelight falls across the kitchen island."
+  },
+  "rooms/kitchen-night-mobile": {
+    "path": "assets/rooms/kitchen-night-mobile.webp",
+    "width": 640,
+    "height": 442,
+    "alt": "Candlelight falls across the kitchen island."
+  },
+  "rooms/dining-room-day": {
+    "path": "assets/rooms/dining-room-day.webp",
+    "width": 1240,
+    "height": 631,
+    "alt": "A blank place card at the family dining table."
+  },
+  "rooms/dining-room-day-mobile": {
+    "path": "assets/rooms/dining-room-day-mobile.webp",
+    "width": 914,
+    "height": 631,
+    "alt": "A blank place card at the family dining table."
+  },
+  "rooms/dining-room-night": {
+    "path": "assets/rooms/dining-room-night.webp",
+    "width": 1240,
+    "height": 634,
+    "alt": "A candle illuminates the guest’s place after dark."
+  },
+  "rooms/dining-room-night-mobile": {
+    "path": "assets/rooms/dining-room-night-mobile.webp",
+    "width": 919,
+    "height": 634,
+    "alt": "A candle illuminates the guest’s place after dark."
+  },
+  "rooms/library-day": {
+    "path": "assets/rooms/library-day.webp",
+    "width": 1774,
+    "height": 441,
+    "alt": "A closed velvet box on the desk in the valley-facing library."
+  },
+  "rooms/library-day-mobile": {
+    "path": "assets/rooms/library-day-mobile.webp",
+    "width": 639,
+    "height": 441,
+    "alt": "A closed velvet box on the desk in the valley-facing library."
+  },
+  "rooms/library-night": {
+    "path": "assets/rooms/library-night.webp",
+    "width": 1774,
+    "height": 442,
+    "alt": "An open ring box catches the library candlelight."
+  },
+  "rooms/library-night-mobile": {
+    "path": "assets/rooms/library-night-mobile.webp",
+    "width": 640,
+    "height": 442,
+    "alt": "An open ring box catches the library candlelight."
+  },
+  "keepsakes/rory-closed": {
+    "path": "assets/keepsakes/rory-closed.webp",
+    "width": 1774,
+    "height": 441,
+    "alt": "Worn navy recipe book beside a snowflake biscuit."
+  },
+  "keepsakes/rory-closed-mobile": {
+    "path": "assets/keepsakes/rory-closed-mobile.webp",
+    "width": 705,
+    "height": 441,
+    "alt": "Worn navy recipe book beside a snowflake biscuit."
+  },
+  "keepsakes/rory-open": {
+    "path": "assets/keepsakes/rory-open.webp",
+    "width": 1774,
+    "height": 442,
+    "alt": "The book opens to handwritten biscuit instructions."
+  },
+  "keepsakes/rory-open-mobile": {
+    "path": "assets/keepsakes/rory-open-mobile.webp",
+    "width": 707,
+    "height": 442,
+    "alt": "The book opens to handwritten biscuit instructions."
+  },
+  "keepsakes/jihan-closed": {
+    "path": "assets/keepsakes/jihan-closed.webp",
+    "width": 1774,
+    "height": 441,
+    "alt": "Burgundy tissue conceals a gift inside an ivory box."
+  },
+  "keepsakes/jihan-closed-mobile": {
+    "path": "assets/keepsakes/jihan-closed-mobile.webp",
+    "width": 705,
+    "height": 441,
+    "alt": "Burgundy tissue conceals a gift inside an ivory box."
+  },
+  "keepsakes/jihan-open": {
+    "path": "assets/keepsakes/jihan-open.webp",
+    "width": 1774,
+    "height": 442,
+    "alt": "Gold embroidery appears under the folded tissue."
+  },
+  "keepsakes/jihan-open-mobile": {
+    "path": "assets/keepsakes/jihan-open-mobile.webp",
+    "width": 707,
+    "height": 442,
+    "alt": "Gold embroidery appears under the folded tissue."
+  },
+  "keepsakes/iker-closed": {
+    "path": "assets/keepsakes/iker-closed.webp",
+    "width": 1774,
+    "height": 442,
+    "alt": "A phone on the kitchen counter with a family photo."
+  },
+  "keepsakes/iker-closed-mobile": {
+    "path": "assets/keepsakes/iker-closed-mobile.webp",
+    "width": 707,
+    "height": 442,
+    "alt": "A phone on the kitchen counter with a family photo."
+  },
+  "keepsakes/iker-open": {
+    "path": "assets/keepsakes/iker-open.webp",
+    "width": 1774,
+    "height": 441,
+    "alt": "A family gathered around a Christmas table in Valencia."
+  },
+  "keepsakes/iker-open-mobile": {
+    "path": "assets/keepsakes/iker-open-mobile.webp",
+    "width": 705,
+    "height": 441,
+    "alt": "A family gathered around a Christmas table in Valencia."
+  },
+  "keepsakes/laurence-closed": {
+    "path": "assets/keepsakes/laurence-closed.webp",
+    "width": 887,
+    "height": 885,
+    "alt": "Closed navy velvet ring box."
+  },
+  "keepsakes/laurence-open": {
+    "path": "assets/keepsakes/laurence-open.webp",
+    "width": 887,
+    "height": 885,
+    "alt": "The engagement ring in its open velvet box."
+  },
+  "slides/02": {
+    "path": "assets/slides/02.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Original invitation-series page — Guest list."
+  },
+  "slides/03": {
+    "path": "assets/slides/03.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Original invitation-series page — Rory MacInnes."
+  },
+  "slides/04": {
+    "path": "assets/slides/04.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Original invitation-series page — Baek Jihan."
+  },
+  "slides/05": {
+    "path": "assets/slides/05.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Original invitation-series page — Iker Salvatierra."
+  },
+  "slides/06": {
+    "path": "assets/slides/06.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Original invitation-series page — Laurence Fane."
+  },
+  "slides/07": {
+    "path": "assets/slides/07.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Original invitation-series page — Saskia Voss."
+  },
+  "slides/08": {
+    "path": "assets/slides/08.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Original invitation-series page — Your name was her alibi."
+  },
+  "slides/09": {
+    "path": "assets/slides/09.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Original invitation-series page — Snowed in."
+  },
+  "slides/10": {
+    "path": "assets/slides/10.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Original invitation-series page — The blackout."
+  },
+  "slides/11": {
+    "path": "assets/slides/11.webp",
+    "width": 1024,
+    "height": 1536,
+    "alt": "Original invitation-series page — What do you take home?."
+  },
+  "brand/voss-seal": {
+    "path": "assets/brand/voss-seal.svg",
+    "width": 64,
+    "height": 64,
+    "alt": "Voss wax seal"
+  },
+  "rsvp/rory": {
+    "path": "assets/rsvp/rory.svg",
+    "width": 580,
+    "height": 160,
+    "alt": "Rory MacInnes · Boyfriend"
+  },
+  "rsvp/jihan": {
+    "path": "assets/rsvp/jihan.svg",
+    "width": 580,
+    "height": 160,
+    "alt": "Baek Jihan · Boyfriend"
+  },
+  "rsvp/iker": {
+    "path": "assets/rsvp/iker.svg",
+    "width": 580,
+    "height": 160,
+    "alt": "Iker Salvatierra · Boyfriend"
+  },
+  "rsvp/laurence": {
+    "path": "assets/rsvp/laurence.svg",
+    "width": 580,
+    "height": 160,
+    "alt": "Laurence Fane · Boyfriend"
+  },
+  "archive/rory": {
+    "path": "assets/archive/rory.webp",
+    "width": 1200,
+    "height": 1313,
+    "alt": "Saskia and Rory, 14 April 2026. He saved me the wonky one."
+  },
+  "archive/jihan": {
+    "path": "assets/archive/jihan.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Saskia and Jihan, 6 June 2026. He put pockets in it."
+  },
+  "archive/iker": {
+    "path": "assets/archive/iker.webp",
+    "width": 1125,
+    "height": 1500,
+    "alt": "Saskia and Iker, 22 August 2026. One song. We missed the last train."
+  },
+  "archive/laurence": {
+    "path": "assets/archive/laurence.webp",
+    "width": 1200,
+    "height": 1313,
+    "alt": "Saskia and Laurence, 11 October 2026. He still has my bookmark."
+  },
+  "after-dark/rory": {
+    "path": "assets/after-dark/rory.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Rory — After Dark portrait at Winterhaus."
+  },
+  "after-dark/jihan": {
+    "path": "assets/after-dark/jihan.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Jihan — After Dark portrait at Winterhaus."
+  },
+  "after-dark/iker": {
+    "path": "assets/after-dark/iker.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Iker — After Dark portrait at Winterhaus."
+  },
+  "after-dark/laurence": {
+    "path": "assets/after-dark/laurence.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Laurence — After Dark portrait at Winterhaus."
+  }
+}

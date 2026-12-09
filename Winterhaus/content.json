@@ -1,0 +1,87 @@
+{
+  "title": "Season’s Cheatings",
+  "credit": "KAOSTWINS",
+  "opening": "23 December 2026 · The Austrian Alps",
+  "invitation": "Christmas at Winterhaus",
+  "openButton": "Break the seal",
+  "hostWelcome": "Leave your boots by the door, darling. I’ve saved you a seat where you can see the fire.",
+  "guests": [
+    {
+      "id": "rory",
+      "name": "Rory MacInnes",
+      "signature": "Rory MacInnes · Boyfriend",
+      "age": 24,
+      "designation": "Omega",
+      "months": 21,
+      "promise": "A home together. Children someday, if they both wanted them. Christmas with a family that had made room for him.",
+      "allegation": "She told Rory you looked down on male Omegas and laughed at the home he wanted.",
+      "keepsake": "Dad’s recipe book",
+      "reveal": "He can make these with his eyes shut. He still opens the book."
+    },
+    {
+      "id": "jihan",
+      "name": "Baek Jihan",
+      "signature": "Baek Jihan · Boyfriend",
+      "age": 22,
+      "designation": "Alpha",
+      "months": 18,
+      "promise": "Meeting her family would show them how serious she was about him. He defended their relationship to his own parents.",
+      "allegation": "She told Jihan you thought two Alphas were unsuitable and wanted her to choose someone else.",
+      "keepsake": "The garment box",
+      "reveal": "He stitched every flower by hand. His own jacket was the easy part."
+    },
+    {
+      "id": "iker",
+      "name": "Iker Salvatierra",
+      "signature": "Iker Salvatierra · Boyfriend",
+      "age": 23,
+      "designation": "Alpha",
+      "months": 16,
+      "promise": "His family had already welcomed her in Valencia. She said it was time he met hers.",
+      "allegation": "She told Iker you interfered with their plans and encouraged her to keep her options open.",
+      "keepsake": "A message from Valencia",
+      "reveal": "Everyone squeezed in for the photo. His mum still left his chair where it always goes."
+    },
+    {
+      "id": "laurence",
+      "name": "Laurence Fane",
+      "signature": "Laurence Fane · Boyfriend",
+      "age": 23,
+      "designation": "Beta",
+      "months": 14,
+      "promise": "She said his designation made no difference to her. He put the ring in his coat before he left home.",
+      "allegation": "She showed Laurence fabricated messages in your name questioning whether a Beta belonged in her family.",
+      "keepsake": "The velvet box",
+      "reveal": "He thought the difficult part would be asking."
+    }
+  ],
+  "alibiHeading": "What she told them about you",
+  "alibiIntro": "These are Saskia’s stories. She used your name without asking.",
+  "finalCardFront": "Your place at the table",
+  "finalCardBack": "You’ve never met these men. They’ve heard quite a lot about you.",
+  "finalLine": "Saskia told them you’d explain.",
+  "playButton": "Play on DreamJourney",
+  "playUrl": null,
+  "privateArchive": [
+    {
+      "id": "rory",
+      "date": "14 April 2026",
+      "caption": "He saved me the wonky one."
+    },
+    {
+      "id": "jihan",
+      "date": "6 June 2026",
+      "caption": "He put pockets in it."
+    },
+    {
+      "id": "iker",
+      "date": "22 August 2026",
+      "caption": "One song. We missed the last train."
+    },
+    {
+      "id": "laurence",
+      "date": "11 October 2026",
+      "caption": "He still has my bookmark."
+    }
+  ]
+}

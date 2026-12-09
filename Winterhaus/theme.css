@@ -1,0 +1,36 @@
+:root {
+  --winterhaus-navy: #101e38;
+  --winterhaus-ivory: #fff5e4;
+  --winterhaus-cherry: #ac1837;
+  --winterhaus-snow: #f6f9ff;
+  --winterhaus-ink: #152137;
+  --winterhaus-brass: #ac8552;
+  --winterhaus-title: Georgia, 'Times New Roman', serif;
+  --winterhaus-body: system-ui, sans-serif;
+}
+.winterhaus-rsvp, .winterhaus-place-card {
+  color: var(--winterhaus-ink);
+  background: var(--winterhaus-ivory);
+  border: 1px solid #dbcbb0;
+  box-shadow: 0 .2em .6em #101e3830;
+  font-family: var(--winterhaus-title);
+  padding: .75em 1em;
+}
+.winterhaus-signature { font-family: 'Segoe Print', 'Bradley Hand', cursive; }
+.winterhaus-timeline-ribbon {
+  display: block;
+  width: calc(var(--months) * 100% / 21);
+  height: .6rem;
+  margin-inline-start: auto;
+  background: linear-gradient(to bottom, #ce3754, var(--winterhaus-cherry) 45%, #7a1129);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, .3rem 50%);
+}
+.winterhaus-switch {
+  border: 1px solid #755634;
+  background: linear-gradient(150deg, #f2ddab, #bc955e);
+  color: #232032;
+  border-radius: .45em;
+  padding: .65em 1em;
+  font: inherit;
+}
+.winterhaus-switch[aria-pressed="true"] { box-shadow: inset 0 2px 5px #39291866; }
