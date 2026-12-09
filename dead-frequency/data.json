@@ -417,6 +417,78 @@
   ],
   "gallery": [
     {
+      "id": "teo",
+      "title": "Teo · Anchor",
+      "category": "People",
+      "alt": "Teo at Station 01"
+    },
+    {
+      "id": "ivo",
+      "title": "Ivo · Moth",
+      "category": "People",
+      "alt": "Ivo at Station 02"
+    },
+    {
+      "id": "niall",
+      "title": "Niall · Ruckus",
+      "category": "People",
+      "alt": "Niall at Station 03"
+    },
+    {
+      "id": "tavi",
+      "title": "Tavi · Postman",
+      "category": "People",
+      "alt": "Tavi, the Blackglass courier"
+    },
+    {
+      "id": "scene-shelter",
+      "title": "Shelter with Anchor",
+      "category": "Scenes",
+      "alt": "Artwork for the shelter scene"
+    },
+    {
+      "id": "scene-christmas",
+      "title": "A Very Blackglass Christmas",
+      "category": "Scenes",
+      "alt": "Christmas at Basecamp"
+    },
+    {
+      "id": "scene-letters",
+      "title": "Letters to the Dead",
+      "category": "Scenes",
+      "alt": "The abandoned settlement of Alder’s Reach"
+    },
+    {
+      "id": "shift-arrival",
+      "title": "The first delivery",
+      "category": "Second shift",
+      "alt": "Tavi arriving with a clipboard at Station 04"
+    },
+    {
+      "id": "shift-manifest",
+      "title": "The 02:13 receipt",
+      "category": "Second shift",
+      "alt": "Delivery records for the second shift"
+    },
+    {
+      "id": "shift-moths",
+      "title": "Bellmoth watch",
+      "category": "Second shift",
+      "alt": "Bellmoths during the night watch"
+    },
+    {
+      "id": "shift-room",
+      "title": "Search Station Four",
+      "category": "Second shift",
+      "alt": "Station Four interior during the second shift"
+    },
+    {
+      "id": "star-heist",
+      "title": "KAOSTWINS · Star heist",
+      "category": "KAOSTWINS",
+      "alt": "Zea and Ronan stealing a golden star from the lookout"
+    },
+    {
       "id": "lookout",
       "title": "The southeast lookout",
       "category": "Places",
@@ -569,5 +641,5 @@
       "body": "A short burst of static. No authenticated station ID. Filed for comparison."
     }
   ],
-  "botUrl": null
+  "botUrl": "https://dreamjourneyai.com/creation/d39131ca-7859-4f1d-aaed-4755564f9b1b"
 }

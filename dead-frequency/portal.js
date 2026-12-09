@@ -8,7 +8,7 @@ const storageKey = 'kaostwins.blackglass.album.v1';
 const savingPreference = storageKey + '.saving';
 const view = byId('view');
 const main = byId('content');
-const data = await getJSON('data.json').catch(() => null);
+const data = await getJSON('data.json?v=20261207-play').catch(() => null);
 
 async function getJSON(path) {
   const response = await fetch(path, {cache:'no-cache'});
@@ -235,7 +235,7 @@ function scenesPage(id) {
       + (image(scene.art, 'Blackglass artwork for ' + scene.title) || '<div class="field-empty">OPENING BRIEF</div>') + '</div>'
       + '<div class="panel"><p class="kicker">' + html(scene.mood) + '</p><h1>' + html(scene.title) + '</h1><p>' + html(scene.cast) + '</p><p class="lead">' + html(scene.hook) + '</p>'
       + (id === 'custody' ? '<div class="actions">' + earnButton('verdict','Read the custody verdict') + '</div>' : '')
-      + (data.botUrl ? '<div class="actions"><a class="button primary" href="' + html(scene.url || data.botUrl) + '">Open in Dreamjourney</a></div>' : '') + '</div></article>';
+      + (data.botUrl ? '<div class="actions"><a class="button primary" href="' + html(scene.url || data.botUrl) + '">' + (scene.url ? 'Play this scene' : 'Open bot on Dreamjourney') + '</a></div>' : '') + '</div></article>';
   }
   const options = ['All', ...new Set(scenes.map(record => record.mood))];
   const rows = scenes.filter(x => !filter.scenes || filter.scenes === 'All' || x.mood === filter.scenes);
@@ -329,6 +329,22 @@ function restrictedPage(id) {
 }
 
 const afterDarkIndex = [];
+// Known-good gallery manifest: protects the expansion from a stale Pages/CDN response.
+const afterDarkRelease = [{"id":"teo","title":"Anchor after hours","alt":"Teo unwinds in his station with his rescue jacket open"},{"id":"ivo","title":"Moth at the piano","alt":"Ivo in an open linen shirt at the piano in Station 02"},{"id":"niall","title":"Ruckus off the clock","alt":"Niall relaxes in the warm red light of his lookout"},{"id":"tavi","title":"Postman between runs","alt":"Tavi sits back in his own softly lit quarters"},{"id":"tavi-reading","title":"An hour between deliveries","alt":"Tavi reading a paperback in lounge shorts in his Basecamp quarters"},{"id":"teo-twilight-washroom","title":"Teo · Twilight washroom","alt":"Teo, Twilight washroom in his off-duty quarters at Blackglass"},{"id":"ivo-reading-by-snowlight","title":"Ivo · Reading by snowlight","alt":"Ivo, Reading by snowlight in his off-duty quarters at Blackglass"},{"id":"niall-guitar-on-the-sofa","title":"Niall · Guitar on the sofa","alt":"Niall, Guitar on the sofa in his off-duty quarters at Blackglass"},{"id":"tavi-workshop-coffee","title":"Tavi · Workshop coffee","alt":"Tavi, Workshop coffee in his off-duty quarters at Blackglass"},{"id":"teo-midnight-blue-at-the-lookout","title":"Teo · Midnight blue","alt":"Teo, Midnight blue in his off-duty quarters at Blackglass"},{"id":"ivo-blue-hour-at-station-02","title":"Ivo · Blue hour","alt":"Ivo, Blue hour in his off-duty quarters at Blackglass"},{"id":"niall-laughing-after-a-workout","title":"Niall · After a workout","alt":"Niall, After a workout in his off-duty quarters at Blackglass"},{"id":"tavi-winter-sunrise","title":"Tavi · Winter sunrise","alt":"Tavi, Winter sunrise in his off-duty quarters at Blackglass"},{"id":"teo-indigo-winter-at-station-01","title":"Teo · Indigo winter","alt":"Teo, Indigo winter in his off-duty quarters at Blackglass"},{"id":"ivo-winter-light-by-the-bookcase","title":"Ivo · Winter light","alt":"Ivo, Winter light in his off-duty quarters at Blackglass"},{"id":"niall-crooked-grin-by-the-radio","title":"Niall · Crooked grin","alt":"Niall, Crooked grin in his off-duty quarters at Blackglass"},{"id":"tavi-basecamp-flannel","title":"Tavi · Basecamp flannel","alt":"Tavi, Basecamp flannel in his off-duty quarters at Blackglass"},{"id":"teo-moka-pot-morning","title":"Teo · Morning coffee","alt":"Teo, Morning coffee in his off-duty quarters at Blackglass"},{"id":"ivo-watering-ferns","title":"Ivo · Watering the ferns","alt":"Ivo, Watering the ferns in his off-duty quarters at Blackglass"},{"id":"teo-quiet-winter-rest","title":"Teo · Quiet winter rest","alt":"Teo, Quiet winter rest in his off-duty quarters at Blackglass"},{"id":"niall-winter-cabin-radio-rest","title":"Niall · Radio rest","alt":"Niall, Radio rest in his off-duty quarters at Blackglass"},{"id":"tavi-sleepy-basecamp-dawn","title":"Tavi · Sleepy dawn","alt":"Tavi, Sleepy dawn in his off-duty quarters at Blackglass"},{"id":"ivo-amber-bedside-corrected","title":"Ivo · Amber bedside","alt":"Ivo, Amber bedside in his off-duty quarters at Blackglass"}];
+const originalAfterDarkIds = new Set(["teo","ivo","niall","tavi","tavi-reading"]);
+async function loadAfterDark() {
+  let remote = [];
+  try {
+    const response = await fetch('after-dark.json?v=20261207-23', {cache:'no-store'});
+    if (response.ok) {
+      const value = await response.json();
+      if (Array.isArray(value)) remote = value.filter(x => x && typeof x.id === 'string' && /^[a-z0-9-]+$/.test(x.id) && typeof x.title === 'string');
+    }
+  } catch { /* Use the verified release manifest if the network is unavailable. */ }
+  const merged = new Map(afterDarkRelease.map(x => [x.id,x]));
+  for (const record of remote) merged.set(record.id,record);
+  return [...merged.values()].sort((a,b) => Number(originalAfterDarkIds.has(a.id)) - Number(originalAfterDarkIds.has(b.id)));
+}
 function mediaTile(record, folder, index) {
   const path = 'assets/' + folder + '/' + record.id + '.webp';
   return '<article class="tile"><button class="media-button" type="button" data-action="lightbox" data-value="' + index
@@ -336,12 +352,30 @@ function mediaTile(record, folder, index) {
     + '" loading="lazy" decoding="async"></button><div class="tile-body"><h3>' + html(record.title) + '</h3></div></article>';
 }
 
+const restrictedGallery = [
+  {id:'echohide',title:'Echohide',category:'Class IV',alt:'Echohide field reference'},
+  {id:'borrowed',title:'Borrowed Men',category:'Class IV',alt:'Borrowed Man field reference'},
+  {id:'saints',title:'Hollow Saints',category:'Class IV',alt:'Hollow Saints field reference'},
+  {id:'mother',title:'Mother Below',category:'Class IV',alt:'Mother Below field reference'},
+  {id:'wearing',title:'Something Wearing Teo',category:'Restricted scenes',alt:'Artwork for Something Wearing Teo'},
+  {id:'scene-lacuna',title:'Project LACUNA',category:'Restricted scenes',alt:'Artwork for Project LACUNA'},
+  {id:'scene-fifth',title:'The Fifth Tower',category:'Restricted scenes',alt:'Artwork for The Fifth Tower'}
+];
+function galleryRecords() {
+  return [...data.gallery.map(record => ({...record,folder:'public'})),
+    ...restrictedGallery.filter(record => record.category === 'Class IV' || showSpoilers).map(record => ({...record,folder:'restricted'}))];
+}
 function gallery() {
-  const groups = ['All', ...new Set(data.gallery.map(x => x.category))];
-  return heading('From the reserve', 'The gallery.', 'Personnel snaps, places around the gorge and field photography.')
-    + '<div class="actions"><a class="button primary" href="#after-dark">After Dark · 18+ gallery ↗</a></div>'
-    + filters('gallery',groups) + '<div class="grid">' + data.gallery.map((record, index) => !filter.gallery || filter.gallery === 'All' || record.category === filter.gallery
-      ? mediaTile(record,'public',index) : '').join('') + '</div>';
+  const records = galleryRecords();
+  const groups = ['All', ...new Set(records.map(x => x.category))];
+  if (!groups.includes(filter.gallery)) filter.gallery = 'All';
+  const matches = records.filter(record => filter.gallery === 'All' || record.category === filter.gallery);
+  return heading('From the reserve', 'The gallery.', 'Meet the crew, explore all fourteen creature types, and discover scenes from the reserve. Class IV photographs are visible; classified story records remain optional.')
+    + '<div class="actions"><a class="button primary" href="#after-dark">After Dark · 18+ gallery ↗</a><a class="button outline" href="#guide">Open bestiary ↗</a>'
+    + (showSpoilers ? button('Hide restricted artwork','spoilers','off') : button('Reveal 3 classified scene illustrations · story spoilers','spoilers','on')) + '</div>'
+    + '<p id="archive-status" role="status"></p><p class="caption">' + matches.length + ' of ' + records.length + ' illustrations · ' + (showSpoilers ? 'Includes Class IV creatures and restricted scenes.' : '34 public illustrations, including all 14 creature types. 3 classified scene illustrations available with spoilers enabled.') + '</p>'
+    + filters('gallery',groups) + '<div class="grid">' + records.map((record,index) => filter.gallery === 'All' || record.category === filter.gallery
+      ? mediaTile(record,record.folder,index) : '').join('') + '</div>';
 }
 
 function afterDark() {
@@ -351,7 +385,7 @@ function afterDark() {
       + '<p id="adult-status" role="status"></p>';
   }
   return heading('Off duty · 18+', 'After Dark.', 'A little time away from the radio.')
-    + '<div class="toolbar">' + button('Leave After Dark','adult','off') + '<span class="caption">' + afterDarkIndex.length + ' off-duty portraits</span></div>'
+    + '<div class="toolbar">' + button('Leave After Dark','adult','off') + '<span class="caption">' + afterDarkIndex.length + ' off-duty portraits · New additions first</span></div>'
     + '<div class="grid">' + afterDarkIndex.map((record,index) => mediaTile(record,'after-dark',index)).join('') + '</div>';
 }
 
@@ -422,7 +456,7 @@ async function changeGate(action,on,trigger) {
     if (action === 'spoilers') {
       showSpoilers = false;
       filter = {};
-      location.hash = 'restricted';
+      if (currentRoute()[0] !== 'gallery') location.hash = 'restricted';
       render();
     } else {
       adultConfirmed = false;
@@ -442,7 +476,7 @@ async function changeGate(action,on,trigger) {
       restricted = records;
       showSpoilers = true;
     } else {
-      const records = await getJSON('after-dark.json');
+      const records = await loadAfterDark();
       if (now !== routeVersion) return;
       if (!Array.isArray(records) || records.length === 0) throw new Error('Gallery index unavailable.');
       afterDarkIndex.splice(0, afterDarkIndex.length, ...records);
@@ -457,9 +491,11 @@ async function changeGate(action,on,trigger) {
 }
 
 function launchLightbox(folder,index) {
-  const records = folder === 'after-dark' && adultConfirmed ? afterDarkIndex : data.gallery;
+  if (folder === 'after-dark' && !adultConfirmed) return;
+  const records = folder === 'after-dark' ? afterDarkIndex : galleryRecords();
   const record = records[Number(index)];
-  if (!record) return;
+  if (!record || (folder !== 'after-dark' && record.folder !== folder)) return;
+  if (folder === 'restricted' && record.category !== 'Class IV' && !showSpoilers) return;
   byId('lightbox-title').textContent = record.title;
   byId('lightbox-art').alt = record.alt;
   byId('lightbox-art').src = 'assets/' + folder + '/' + record.id + '.webp';
@@ -475,7 +511,7 @@ if (data) {
   byId('home-crew').innerHTML = crewTiles();
   if (data.botUrl) {
     byId('apply').href = data.botUrl;
-    byId('apply').textContent = 'Apply for Station 04';
+    byId('apply').textContent = 'Play on Dreamjourney';
   }
   byId('menu-button').addEventListener('click', () => toggleMenu(!byId('navigation').classList.contains('open')));
   byId('navigation').addEventListener('click', event => {
