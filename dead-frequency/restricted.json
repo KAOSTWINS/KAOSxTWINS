@@ -7,7 +7,7 @@
       "habitat": "Canopy and old-growth timber",
       "behavior": "Pale arboreal organism with an elongated throat and nonhuman joints. Learns voices by listening.",
       "encounter": "Document exact words and timing. Confirm contact by an authenticated channel.",
-      "sighting": "Reports note familiar voices where the speaker could not have been.",
+      "sighting": "Reports note familiar voices where the speaker could not have been. Repeated greetings or warnings may reflect learned associations rather than humanlike comprehension.",
       "art": "../restricted/echohide"
     },
     {
@@ -15,8 +15,8 @@
       "name": "Borrowed Men",
       "risk": "IV",
       "habitat": "Sightings vary",
-      "behavior": "Convincing human copies with subtle inconsistencies. No verified original body.",
-      "encounter": "Seek independent confirmation of identity before letting a visitor in.",
+      "behavior": "Convincing human copies with subtle inconsistencies. No verified original body. Some articulate individuals claim memories of a former human life or develop identities of their own. These accounts require corroboration.",
+      "encounter": "Seek independent confirmation of identity before letting a visitor in. Recognise independent preferences and boundaries; imitation alone does not demonstrate understanding.",
       "sighting": "Witnesses disagree about barriers and behaviour. No universal rule has been verified.",
       "art": "../restricted/borrowed"
     },
@@ -27,7 +27,7 @@
       "habitat": "Deep zones and unresolved sightings",
       "behavior": "Rootlike figures estimated at 2.5–4 m. Facial detail is incomplete; perception and recall vary by witness.",
       "encounter": "Keep individual accounts, including gaps. Compare them after return.",
-      "sighting": "Accounts conflict even when observers stood together.",
+      "sighting": "Accounts conflict even when observers stood together. Rare accounts describe repeated tones, tolerance of familiar observers and unexplained interventions. No confirmed universal language or motive.",
       "art": "../restricted/saints"
     },
     {
@@ -39,6 +39,16 @@
       "encounter": "Preserve partial evidence and provenance. Leave missing sections blank.",
       "sighting": "No complete body or confirmed scale has been observed.",
       "art": "../restricted/mother"
+    },
+    {
+      "id": "hollow-men",
+      "name": "Hollow Men",
+      "risk": "IV · Provisional",
+      "habitat": "Forested approaches, old survey sites and recurring individual territories",
+      "behavior": "Unofficial field name for humanlike anomalies maintaining independent appearances, sometimes with shadowed eyes, long limbs or chitin-like plates. Individuals vary. Possible overlap with Borrowed Men remains unproven; Hollow Saints are distinct.",
+      "encounter": "Observe and document independently. A stable identity, chosen name or familiar gesture does not establish origin or trust. Reciprocal communication and relationships may emerge with independently reasoning adult individuals; animal habituation is not the same as personhood.",
+      "sighting": "One articulate individual reportedly recognised an old photograph. Whether its recollections were personal, acquired or mistaken remains unresolved.",
+      "art": null
     }
   ],
   "locations": [

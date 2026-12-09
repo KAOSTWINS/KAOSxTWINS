@@ -245,7 +245,7 @@
       "name": "Threadling",
       "risk": "I",
       "habitat": "Root cavities and sheltered balconies",
-      "behavior": "Six soft legs, six eyes, enormous ears and mobile feelers. Investigates reflective objects and scurries for cover when startled.",
+      "behavior": "Six soft legs, six eyes, enormous ears and mobile feelers. Investigates reflective objects and scurries for cover when startled. Colonies may recognise familiar routes, smells and visitors; they remain wild animals.",
       "encounter": "Observe from a few steps back. A lone juvenile may have a foraging adult nearby.",
       "sighting": "Kevin (TH-07) has a pale shoulder patch and a bent left feeler. The teaspoon is still missing.",
       "art": "threadling"
@@ -342,6 +342,26 @@
     }
   ],
   "scenes": [
+    {
+      "id": "someone-once",
+      "title": "I Was Someone Once",
+      "cast": "Independent-form mimic · AnyPOV",
+      "mood": "Creature romance",
+      "hook": "An old photograph. A remembered name. Something in an abandoned survey cabin wonders whether the life it remembers was ever its own.",
+      "art": null,
+      "dreamscape": "scene-someone-once",
+      "alt": "An uncanny dark-haired figure studying an old photograph in a ruined survey cabin."
+    },
+    {
+      "id": "fifth-frequency",
+      "title": "The Fifth Frequency",
+      "cast": "All personnel · Open entry",
+      "mood": "Mystery",
+      "hook": "Four official callsigns. One unregistered transmission. Enter as a human, an anomaly or an original character. The channel remains open.",
+      "art": null,
+      "dreamscape": "scene-fifth-frequency",
+      "alt": "Blackglass lookouts, radio equipment and the snowy reserve at night."
+    },
     {
       "id": "welcome",
       "title": "Welcome to Blackglass",
@@ -598,6 +618,20 @@
     }
   ],
   "notices": [
+    {
+      "level": "white",
+      "date": "09 Dec · 22:18",
+      "sender": "Moth",
+      "title": "Unregistered carrier logged",
+      "body": "No authenticated station ID. Keep the recording intact; we do not yet know who or what is transmitting."
+    },
+    {
+      "level": "amber",
+      "date": "09 Dec · 18:46",
+      "sender": "Fieldwatch",
+      "title": "Independent-form mimic observations",
+      "body": "Recurring figures may exhibit individual recognition and distinct names. A familiar appearance or friendly gesture is not identity verification. Do not assume all encounters are hostile or safe."
+    },
     {
       "level": "green",
       "date": "07 Dec · 06:45",

@@ -8,7 +8,23 @@ const storageKey = 'kaostwins.blackglass.album.v1';
 const savingPreference = storageKey + '.saving';
 const view = byId('view');
 const main = byId('content');
-const data = await getJSON('data.json?v=20261207-play').catch(() => null);
+const data = await getJSON('data.json?v=20261209-v8').catch(() => null);
+// Dreamscapes arrive as static WebP assets; never display broken cards while deployment catches up.
+if (data) {
+  await Promise.all(data.scenes.filter(scene => scene.dreamscape).map(async scene => {
+    try {
+      const response = await fetch('assets/public/' + scene.dreamscape + '.webp', {method:'HEAD',cache:'no-cache',signal:AbortSignal.timeout(5000)});
+      if (response.ok && (response.headers.get('content-type') || '').includes('image/')) {
+        scene.art = scene.dreamscape;
+      }
+    } catch { /* The opening brief stays usable without the optional artwork. */ }
+  }));
+  for (const scene of data.scenes) {
+    if (scene.dreamscape && scene.art === scene.dreamscape && !data.gallery.some(record => record.id === scene.art)) {
+      data.gallery.push({id:scene.art,title:scene.title,category:'Scenes',alt:scene.alt});
+    }
+  }
+}
 
 async function getJSON(path) {
   const response = await fetch(path, {cache:'no-cache'});
@@ -239,7 +255,7 @@ function scenesPage(id) {
   }
   const options = ['All', ...new Set(scenes.map(record => record.mood))];
   const rows = scenes.filter(x => !filter.scenes || filter.scenes === 'All' || x.mood === filter.scenes);
-  return heading('Story openings', 'The Scene Archive.', 'Start with a delivery, a rescue, or dinner at Basecamp. Each opening takes you into the same reserve from a different angle.')
+  return heading('Story openings', 'The Scene Archive.', 'New: The Things That Stay. Meet an independent-form mimic, join an unidentified frequency, or explore the original openings. Each takes you into Blackglass from a different angle.')
     + filters('scenes',options) + '<div class="grid">' + rows.map(scene => '<article class="tile">'
       + (image(scene.art, 'Blackglass artwork for ' + scene.title, '') || '<div class="field-empty">OPENING BRIEF</div>')
       + '<div class="tile-body"><span class="badge">' + html(scene.mood) + '</span><h2>' + html(scene.title) + '</h2><p>' + html(scene.hook) + '</p>'
@@ -370,10 +386,10 @@ function gallery() {
   const groups = ['All', ...new Set(records.map(x => x.category))];
   if (!groups.includes(filter.gallery)) filter.gallery = 'All';
   const matches = records.filter(record => filter.gallery === 'All' || record.category === filter.gallery);
-  return heading('From the reserve', 'The gallery.', 'Meet the crew, explore all fourteen creature types, and discover scenes from the reserve. Class IV photographs are visible; classified story records remain optional.')
+  return heading('From the reserve', 'The gallery.', 'Meet the crew, explore wildlife records, and discover scenes from the reserve. Class IV photographs are visible; classified story records remain optional.')
     + '<div class="actions"><a class="button primary" href="#after-dark">After Dark · 18+ gallery ↗</a><a class="button outline" href="#guide">Open bestiary ↗</a>'
     + (showSpoilers ? button('Hide restricted artwork','spoilers','off') : button('Reveal 3 classified scene illustrations · story spoilers','spoilers','on')) + '</div>'
-    + '<p id="archive-status" role="status"></p><p class="caption">' + matches.length + ' of ' + records.length + ' illustrations · ' + (showSpoilers ? 'Includes Class IV creatures and restricted scenes.' : '34 public illustrations, including all 14 creature types. 3 classified scene illustrations available with spoilers enabled.') + '</p>'
+    + '<p id="archive-status" role="status"></p><p class="caption">' + matches.length + ' of ' + records.length + ' illustrations · ' + (showSpoilers ? 'Includes Class IV creatures and restricted scenes.' : 'Public illustrations and Class IV photographs. 3 classified scene illustrations available with spoilers enabled.') + '</p>'
     + filters('gallery',groups) + '<div class="grid">' + records.map((record,index) => filter.gallery === 'All' || record.category === filter.gallery
       ? mediaTile(record,record.folder,index) : '').join('') + '</div>';
 }
@@ -471,7 +487,7 @@ async function changeGate(action,on,trigger) {
   trigger.disabled = true;
   try {
     if (action === 'spoilers') {
-      const records = await getJSON('restricted.json');
+      const records = await getJSON('restricted.json?v=20261209-v8');
       if (now !== routeVersion) return;
       restricted = records;
       showSpoilers = true;
