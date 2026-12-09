@@ -9,8 +9,38 @@ showArt('estate-exterior','estate/exterior',{zoom:true});showArt('directory-art'
 function timeline(g){document.querySelectorAll('.ribbon-row').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===g.id)));byId('timeline-name').textContent=g.name+' · '+g.months+' months';byId('timeline-promise').textContent=g.promise}c.guests.forEach(g=>{const b=el('button',null,'ribbon-row');b.dataset.id=g.id;const line=el('span',null,'line');line.append(el('span',g.name),el('span',g.months+' months'));const track=el('div',null,'track'),r=el('span',null,'winterhaus-timeline-ribbon');r.style.setProperty('--months',g.months);track.append(r);b.append(line,track);b.onclick=()=>timeline(g);byId('ribbons').append(b);const d=el('details',null,'allegation');d.append(el('summary',g.name),el('p',g.allegation));byId('allegations').append(d)});timeline(c.guests[0]);showArt('host-portrait','guests/saskia',{zoom:true});byId('host-welcome').textContent='“'+c.hostWelcome+'”';byId('host-aftermath').onclick=()=>openViewer(['host/empty-chair','host/after-blackout']);
 const archives=c.privateArchive,archiveKeys=archives.map(post=>'archive/'+post.id);archives.forEach((post,i)=>{const card=el('article',null,'archive-post');const b=el('button');b.setAttribute('aria-label','Open private post with '+post.id);const im=el('img');im.src=a[archiveKeys[i]].path;im.alt=a[archiveKeys[i]].alt;im.loading='lazy';im.width=a[archiveKeys[i]].width;im.height=a[archiveKeys[i]].height;b.append(im);b.onclick=()=>openViewer(archiveKeys,i);card.append(b,el('p',post.date,'archive-date'),el('p',post.caption,'archive-caption'));byId('archive-posts').append(card)});byId('archive-reveal').onclick=()=>{const panel=byId('archive-truth'),opening=panel.hidden;panel.hidden=!opening;byId('archive-reveal').setAttribute('aria-expanded',String(opening));byId('archive-reveal').textContent=opening?'Hide the overlap':'Compare the dates'};
 const album=c.albumCollections;
-function gallery(parent,title,keys,{open=false,portrait=false}={}){keys=[...new Set(keys)].filter(k=>a[k]);if(!keys.length)return;const d=el('details',null,'gallery-group'+(portrait?' portrait-gallery':''));d.append(el('summary',`${title} · ${keys.length} images`));let built=false;function build(){if(!d.open||built)return;built=true;const grid=el('div',null,'gallery-grid');keys.forEach((k,j)=>{const b=el('button'),img=el('img');img.src=a[k].path;img.alt=a[k].alt;img.loading='lazy';img.decoding='async';img.width=a[k].width;img.height=a[k].height;b.append(img,el('span',a[k].alt));b.onclick=()=>openViewer(keys,j);grid.append(b)});d.append(grid)}d.addEventListener('toggle',build);parent.append(d);if(open){d.open=true;build()}}
-const albums=byId('gallery-groups');gallery(albums,'The estate & opening scenes',album.locations,{open:true});gallery(albums,'Heartbreak & aftermath · reveal intentionally',album.sad);gallery(albums,'Christmas Morning',album.morning,{portrait:true});gallery(albums,'Character portraits & alternate looks',album.portraits,{portrait:true});gallery(albums,'Candid moments & alternate scenes',album.moments);gallery(albums,'The invitation collection',['brand/invitation-cover',...Array.from({length:10},(_,i)=>'slides/'+String(i+2).padStart(2,'0'))],{portrait:true});gallery(albums,'Bonus editorial artwork',album.editorial,{portrait:true});
-const dark=byId('after-dark-grid');gallery(dark,'After Dark · original boxer portraits',album.dark,{portrait:true});gallery(dark,'Maid service · costume outtakes',album.maids,{portrait:true});
+const albumSections=[
+ ['The estate & opening scenes',album.locations,'The chalet, its rooms and the beginning of the story.','estate/exterior',false,false],
+ ['Character portraits',album.portraits,'The guests in alpine light, formalwear and alternate looks.','guests/rory',true,false],
+ ['Christmas Morning',album.morning,'Slow mornings, coffee, books and snow outside the window.','morning/rory',true,false],
+ ['Candid moments & alternate scenes',album.moments,'Music, baking, stitching and the moments between.','recovered/13',false,false],
+ ['Heartbreak & aftermath',album.sad,'Spoilers and emotional scenes. Open only when ready.','estate/exterior',false,true],
+ ['The invitation collection',['brand/invitation-cover',...Array.from({length:10},(_,i)=>'slides/'+String(i+2).padStart(2,'0'))],'The original story and character presentation artwork.','brand/invitation-cover',true,false],
+ ['Bonus editorial artwork',album.editorial,'Campaign artwork and alternate editorial concepts.','bonus/editorial-ensemble',true,false]
+];
+const privateSections=[
+ ['After Dark · original portraits',album.dark,'The original private boxer portraits.',null,true,true],
+ ['Maid service',album.maids,'The festive costume outtakes.',null,true,true],
+ ['Santa’s little helpers',album.elves,'Velvet, holly and the missing Christmas elf collection.',null,true,true],
+ ['Poolside',album.pool,'A quiet dip in the alpine winter.',null,true,true],
+ ['After the shower',album.shower,'Private portraits after the winter shower.',null,true,true]
+];
+function validKeys(keys){return [...new Set(keys||[])].filter(k=>a[k])}
+function makeGalleryImage(k){const v=a[k],img=el('img');img.src=v.path;img.alt=v.alt;img.loading='lazy';img.decoding='async';if(v.width&&v.height){img.width=v.width;img.height=v.height}return img}
+function gallery(parent,[title,rawKeys,description,coverKey,portrait,sensitive]){
+ const keys=validKeys(rawKeys);if(!keys.length)return;
+ const d=el('details',null,'gallery-group album-collection-card'+(portrait?' portrait-gallery':''));
+ const summary=el('summary',null,'album-summary');const cover=el('div',null,'album-cover');
+ if(coverKey&&a[coverKey]){cover.append(makeGalleryImage(coverKey))}else{cover.classList.add('album-cover-private');cover.append(el('span','✦','album-private-mark'))}
+ const meta=el('div',null,'album-meta');meta.append(el('span',keys.length+' photographs','album-count'),el('strong',title,'album-title'),el('span',description,'album-description'),el('span',sensitive?'Reveal collection +':'Explore collection +','album-open-label'));
+ summary.append(cover,meta);d.append(summary);parent.append(d);
+ let built=false;d.addEventListener('toggle',()=>{if(!d.open||built)return;built=true;const grid=el('div',null,'gallery-grid');keys.forEach((k,j)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','Open image '+(j+1)+': '+a[k].alt);b.append(makeGalleryImage(k),el('span',a[k].alt));b.onclick=()=>openViewer(keys,j);grid.append(b)});d.append(grid)});
+}
+const albums=byId('gallery-groups'),dark=byId('after-dark-grid');
+albumSections.forEach(s=>gallery(albums,s));privateSections.forEach(s=>gallery(dark,s));
+const count=sections=>sections.reduce((n,s)=>n+validKeys(s[1]).length,0);
+byId('album-total').textContent=count(albumSections)+' photographs · '+albumSections.length+' collections';
+byId('private-total').textContent=count(privateSections)+' photographs · '+privateSections.length+' optional collections';
+let touchStart=null;const viewerImg=byId('viewer-image');viewerImg.addEventListener('touchstart',e=>{touchStart=e.changedTouches[0].clientX},{passive:true});viewerImg.addEventListener('touchend',e=>{if(touchStart===null)return;const dx=e.changedTouches[0].clientX-touchStart;touchStart=null;if(Math.abs(dx)>55)move(dx<0?1:-1)},{passive:true});
 showArt('place-art','invitation/place-card',{zoom:true});byId('place-copy').textContent=c.finalCardFront;let turned=false;byId('place-button').onclick=()=>{turned=!turned;byId('place-copy').textContent=turned?c.finalCardBack:c.finalCardFront;byId('place-button').setAttribute('aria-expanded',String(turned));byId('place-button').textContent=turned?'Turn back':'Turn your place card'};byId('final-line').textContent=c.finalLine;function cover(){showArt('cover-art',motion.matches?'brand/ensemble':'brand/animated-cover',{mobile:false})}cover();motion.addEventListener('change',cover);document.querySelectorAll('.play').forEach(x=>{x.textContent=c.playButton;if(c.playUrl){x.href=c.playUrl;x.removeAttribute('aria-disabled');x.nextElementSibling.hidden=true}else{x.removeAttribute('href');x.setAttribute('aria-disabled','true')}});
 })().catch(e=>{console.error(e);document.body.prepend(Object.assign(document.createElement('p'),{textContent:'The Winterhaus artwork could not load. Please open this site through a web server.'}))});
