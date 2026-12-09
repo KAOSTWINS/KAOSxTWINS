@@ -95,7 +95,13 @@
     ],
     "morning": [
       "morning/rory",
-      "morning/jihan"
+      "morning/jihan",
+      "recovered/07",
+      "recovered/08",
+      "recovered/19",
+      "recovered/22",
+      "recovered/23",
+      "recovered/24"
     ],
     "portraits": [
       "guests/rory",
@@ -108,7 +114,13 @@
       "bonus/iker-whiskey",
       "bonus/iker-charm",
       "bonus/laurence-invitation",
-      "bonus/jihan-design"
+      "bonus/jihan-design",
+      "recovered/04",
+      "recovered/15",
+      "recovered/25",
+      "recovered/29",
+      "recovered/37",
+      "recovered/42"
     ],
     "sad": [
       "heartbreak/rory",
@@ -127,7 +139,18 @@
       "bonus/dinner-heartbreak",
       "bonus/rory-fireside",
       "bonus/rory-biscuits",
-      "bonus/rory-tearful"
+      "bonus/rory-tearful",
+      "recovered/01",
+      "recovered/02",
+      "recovered/03",
+      "recovered/06",
+      "recovered/14",
+      "recovered/26",
+      "recovered/30",
+      "recovered/31",
+      "recovered/32",
+      "recovered/33",
+      "recovered/39"
     ],
     "maids": [
       "costumes/shy-ginger-maid-by-the-fire",
@@ -145,7 +168,12 @@
       "bonus/iker-night-out",
       "bonus/holiday-confrontation",
       "bonus/guest-arrival",
-      "bonus/christmas-confrontation"
+      "bonus/christmas-confrontation",
+      "recovered/12",
+      "recovered/13",
+      "recovered/20",
+      "recovered/21",
+      "recovered/38"
     ],
     "locations": [
       "estate/exterior",
@@ -165,6 +193,26 @@
       "bonus/editorial-saskia",
       "bonus/editorial-rory",
       "bonus/editorial-ensemble"
+    ],
+    "elves": [
+      "recovered/05",
+      "recovered/09",
+      "recovered/10",
+      "recovered/11",
+      "recovered/28",
+      "recovered/34",
+      "recovered/35"
+    ],
+    "pool": [
+      "recovered/17",
+      "recovered/18",
+      "recovered/27",
+      "recovered/41"
+    ],
+    "shower": [
+      "recovered/16",
+      "recovered/36",
+      "recovered/40"
     ]
   }
 }
