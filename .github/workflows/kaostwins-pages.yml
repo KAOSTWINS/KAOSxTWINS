@@ -33,6 +33,7 @@ jobs:
               'FABLE_Website_Artwork_Part_*.zip',
               'NOMURA_GitHub_Upload_*.zip',
               'NOMURA_GitHub_Complete_*.zip',
+              'NOMURA_V19_Assets_*.zip',
           ]
           files = subprocess.check_output(['git','ls-files','-z']).decode().split(chr(0))
           stage = Path('_site')
