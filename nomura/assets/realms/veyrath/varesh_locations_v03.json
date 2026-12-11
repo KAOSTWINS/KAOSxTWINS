@@ -1,0 +1,47 @@
+{
+  "base": "varesh_district_plan_v03.webp",
+  "view_box": [
+    0,
+    0,
+    1536,
+    1024
+  ],
+  "coordinates": "normalized 0–1 from top left",
+  "places": [
+    {
+      "id": "varesh_fractured_star_institute",
+      "label": "Fractured Star Institute",
+      "x": 0.56,
+      "y": 0.19,
+      "status": "proposed placement"
+    },
+    {
+      "id": "varesh_stabilised_quarter",
+      "label": "Stabilised Quarter",
+      "x": 0.24,
+      "y": 0.41,
+      "status": "proposed placement"
+    },
+    {
+      "id": "varesh_crystalmarket",
+      "label": "Crystalmarket",
+      "x": 0.79,
+      "y": 0.46,
+      "status": "proposed placement"
+    },
+    {
+      "id": "varesh_quiet_gardens",
+      "label": "Quiet Gardens",
+      "x": 0.23,
+      "y": 0.81,
+      "status": "proposed placement"
+    },
+    {
+      "id": "varesh_containment_perimeter",
+      "label": "Containment perimeter",
+      "x": 0.72,
+      "y": 0.75,
+      "status": "proposed placement"
+    }
+  ]
+}

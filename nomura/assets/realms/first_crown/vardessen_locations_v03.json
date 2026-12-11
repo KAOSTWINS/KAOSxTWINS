@@ -1,0 +1,47 @@
+{
+  "base": "vardessen_district_plan_v03.webp",
+  "view_box": [
+    0,
+    0,
+    1536,
+    1024
+  ],
+  "coordinates": "normalized 0–1 from top left",
+  "places": [
+    {
+      "id": "vardessen_imperial_citadel",
+      "label": "Imperial Citadel",
+      "x": 0.54,
+      "y": 0.16,
+      "status": "proposed placement"
+    },
+    {
+      "id": "vardessen_legion_quarter",
+      "label": "Legion Quarter",
+      "x": 0.26,
+      "y": 0.43,
+      "status": "proposed placement"
+    },
+    {
+      "id": "vardessen_restoration_square",
+      "label": "Restoration Square",
+      "x": 0.72,
+      "y": 0.46,
+      "status": "proposed placement"
+    },
+    {
+      "id": "vardessen_confiscated_archives",
+      "label": "Confiscated archives",
+      "x": 0.22,
+      "y": 0.71,
+      "status": "proposed placement"
+    },
+    {
+      "id": "vardessen_civilian_river_market",
+      "label": "Civilian river market",
+      "x": 0.74,
+      "y": 0.77,
+      "status": "proposed placement"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "base": "vespera_port_network_v03.webp",
+  "view_box": [
+    0,
+    0,
+    1536,
+    1024
+  ],
+  "coordinates": "normalized 0–1 from top left",
+  "places": [
+    {
+      "id": "vespera_copperwick",
+      "label": "Copperwick",
+      "x": 0.24,
+      "y": 0.4,
+      "status": "proposed placement"
+    },
+    {
+      "id": "vespera_saltmere",
+      "label": "Saltmere",
+      "x": 0.84,
+      "y": 0.2,
+      "status": "proposed placement"
+    },
+    {
+      "id": "vespera_bellhaven",
+      "label": "Bellhaven",
+      "x": 0.73,
+      "y": 0.68,
+      "status": "proposed placement"
+    }
+  ]
+}
