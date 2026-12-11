@@ -1,0 +1,93 @@
+window.NOMURA_HERALDRY = {
+  "hrafnheim": {
+    "name": "Hrafnheim",
+    "title": "The Mountain Crest",
+    "description": "Mammoth, snowy peaks and carved bronze knotwork.",
+    "seal": "assets/realms/hrafnheim/sleeping_bear_seal_v01.svg",
+    "sealDescription": "Sleeping bear beneath three mountains.",
+    "image": "assets/heraldry/hrafnheim.webp",
+    "panorama": "assets/realms/hrafnheim/skallgard_hero_wide_v01.webp",
+    "color": "#91b7ca",
+    "region": "Northern Highlands",
+    "capital": "Skallgard",
+    "tag": "The kingdom beneath the sleeping mountains"
+  },
+  "aurelith": {
+    "name": "Aurelith",
+    "title": "The Living Blossom",
+    "description": "A flowering tree framed in ivory, gold and living leaves.",
+    "seal": "assets/realms/aurelith/realm_seal_v02.svg",
+    "sealDescription": "A tree enclosing an open eye.",
+    "image": "assets/heraldry/aurelith.webp",
+    "panorama": "assets/realms/aurelith/lethara_hero_wide_v02.webp",
+    "color": "#a7b987",
+    "region": "Western Woodlands",
+    "capital": "Lethara",
+    "tag": "The kingdom of a thousand memories"
+  },
+  "first_crown": {
+    "name": "The First Crown",
+    "title": "The Imperial Eagle",
+    "description": "An ivory eagle beneath a royal crown, surrounded by crimson and gold.",
+    "seal": "assets/realms/first_crown/realm_seal_v02.svg",
+    "sealDescription": "A crown encircled by seven swords.",
+    "image": "assets/heraldry/first_crown.webp",
+    "panorama": "assets/realms/first_crown/vardessen_hero_wide_v02.webp",
+    "color": "#c16a66",
+    "region": "Eastern Heartlands",
+    "capital": "Vardessen",
+    "tag": "One continent. One throne. One law."
+  },
+  "qasravan": {
+    "name": "Qasravan",
+    "title": "The Sunlit Oasis",
+    "description": "A radiant sun above an oasis palace, with flowering borders.",
+    "seal": "assets/realms/qasravan/realm_seal_v02.svg",
+    "sealDescription": "A sun with seven flowering branches.",
+    "image": "assets/heraldry/qasravan.webp",
+    "panorama": "assets/realms/qasravan/azharat_hero_wide_v02.webp",
+    "color": "#daa66e",
+    "region": "Southern Sunlands",
+    "capital": "Azharat",
+    "tag": "The kingdom of the seven gardens"
+  },
+  "thalassyr": {
+    "name": "Thalassyr",
+    "title": "The Pearl of the Tides",
+    "description": "A pearlescent spiral shell, compass star, coral and waves.",
+    "seal": "assets/realms/thalassyr/realm_seal_v02.svg",
+    "sealDescription": "A spiral shell with a star.",
+    "image": "assets/heraldry/thalassyr.webp",
+    "panorama": "assets/realms/thalassyr/merathis_hero_wide_v02.webp",
+    "color": "#6fb9c0",
+    "region": "Shattered Coast",
+    "capital": "Merathis",
+    "tag": "The dominion of the living tides"
+  },
+  "veyrath": {
+    "name": "Veyrath",
+    "title": "The Fractured Crest",
+    "description": "A broken silver crown, violet stone and a crescent over distant ruins.",
+    "seal": "assets/realms/veyrath/realm_seal_v02.svg",
+    "sealDescription": "A fractured star joined by silver threads.",
+    "image": "assets/heraldry/veyrath.webp",
+    "panorama": "assets/realms/veyrath/varesh_hero_wide_v02.webp",
+    "color": "#aa98cf",
+    "region": "Hollow Interior",
+    "capital": "Varesh",
+    "tag": "The kingdom that refused to die"
+  },
+  "vespera": {
+    "name": "The Free Cities of Vespera",
+    "title": "The Open Horizon",
+    "description": "A golden compass rose above a bustling harbour and white sails.",
+    "seal": "assets/realms/vespera/realm_seal_v02.svg",
+    "sealDescription": "Five keys surrounding an open ring.",
+    "image": "assets/heraldry/vespera.webp",
+    "panorama": "assets/realms/vespera/shipyard_hero_wide_v02.webp",
+    "color": "#79b69e",
+    "region": "Western and southern trade corridors",
+    "capital": "No single capital",
+    "tag": "No crown above us"
+  }
+};

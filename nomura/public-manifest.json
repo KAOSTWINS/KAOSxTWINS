@@ -5081,5 +5081,124 @@
     "relative_path": "assets/passport/first_crown_passport_impression_v17.webp",
     "byte_size": 126426,
     "sha256": "acf4aaf68c1322584ca3fbc3be090bbc25a8e46a978393436f4660e3bfb90c65"
+  },
+  {
+    "asset_id": "heraldry_hrafnheim_illustrated_v20",
+    "width": 1100,
+    "height": 1100,
+    "mime": "image/webp",
+    "alt_text": "Mammoth, snowy peaks and carved bronze knotwork.",
+    "aspect_ratio": "1:1",
+    "focal_point": [
+      0.5,
+      0.5
+    ],
+    "revision": 20,
+    "public_allowed": true,
+    "relative_path": "assets/heraldry/hrafnheim.webp",
+    "byte_size": 436410,
+    "sha256": "0e86cb0fd67981a15d99db7f6871c766e7fdcc5b38d3865a160ec8b1aed89b35"
+  },
+  {
+    "asset_id": "heraldry_aurelith_illustrated_v20",
+    "width": 1100,
+    "height": 1100,
+    "mime": "image/webp",
+    "alt_text": "A flowering tree framed in ivory, gold and living leaves.",
+    "aspect_ratio": "1:1",
+    "focal_point": [
+      0.5,
+      0.5
+    ],
+    "revision": 20,
+    "public_allowed": true,
+    "relative_path": "assets/heraldry/aurelith.webp",
+    "byte_size": 537174,
+    "sha256": "011038e05aa73bf47ec14cd47d27589ad1a9c1118d2552492c90b3984e6ce3bf"
+  },
+  {
+    "asset_id": "heraldry_first_crown_illustrated_v20",
+    "width": 1100,
+    "height": 1100,
+    "mime": "image/webp",
+    "alt_text": "An ivory eagle beneath a royal crown, surrounded by crimson and gold.",
+    "aspect_ratio": "1:1",
+    "focal_point": [
+      0.5,
+      0.5
+    ],
+    "revision": 20,
+    "public_allowed": true,
+    "relative_path": "assets/heraldry/first_crown.webp",
+    "byte_size": 405110,
+    "sha256": "93ecea963c145f44419bb1f06aee8a67acc0e7366c0ed45e2ced350fbb73d9bc"
+  },
+  {
+    "asset_id": "heraldry_qasravan_illustrated_v20",
+    "width": 1100,
+    "height": 1100,
+    "mime": "image/webp",
+    "alt_text": "A radiant sun above an oasis palace, with flowering borders.",
+    "aspect_ratio": "1:1",
+    "focal_point": [
+      0.5,
+      0.5
+    ],
+    "revision": 20,
+    "public_allowed": true,
+    "relative_path": "assets/heraldry/qasravan.webp",
+    "byte_size": 412788,
+    "sha256": "9b232941b599abb0caef5b2927e15c5fda44f1dd65f4b8642277369bc0a1fb33"
+  },
+  {
+    "asset_id": "heraldry_thalassyr_illustrated_v20",
+    "width": 1100,
+    "height": 1100,
+    "mime": "image/webp",
+    "alt_text": "A pearlescent spiral shell, compass star, coral and waves.",
+    "aspect_ratio": "1:1",
+    "focal_point": [
+      0.5,
+      0.5
+    ],
+    "revision": 20,
+    "public_allowed": true,
+    "relative_path": "assets/heraldry/thalassyr.webp",
+    "byte_size": 435950,
+    "sha256": "57b80b5a45bd8da9fa4b43b2767a1abc07a3384888c7af1627c59f529731089b"
+  },
+  {
+    "asset_id": "heraldry_veyrath_illustrated_v20",
+    "width": 1100,
+    "height": 1100,
+    "mime": "image/webp",
+    "alt_text": "A broken silver crown, violet stone and a crescent over distant ruins.",
+    "aspect_ratio": "1:1",
+    "focal_point": [
+      0.5,
+      0.5
+    ],
+    "revision": 20,
+    "public_allowed": true,
+    "relative_path": "assets/heraldry/veyrath.webp",
+    "byte_size": 322002,
+    "sha256": "651ace32c9bd0dac46e9d071cc412927833445131eff4bf16222e07022a8b3b4"
+  },
+  {
+    "asset_id": "heraldry_vespera_illustrated_v20",
+    "width": 1100,
+    "height": 1100,
+    "mime": "image/webp",
+    "alt_text": "A golden compass rose above a bustling harbour and white sails.",
+    "aspect_ratio": "1:1",
+    "focal_point": [
+      0.5,
+      0.5
+    ],
+    "revision": 20,
+    "public_allowed": true,
+    "relative_path": "assets/heraldry/vespera.webp",
+    "byte_size": 473810,
+    "sha256": "9e0737673699e9798936f8d114a67f51fa98380a950202d2b717bef50284ac8c"
   }
 ]
