@@ -1,0 +1,73 @@
+name: Import Nomura V20 heraldry
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'NOMURA_GitHub_Upload_08_Heraldry.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nomura-v20-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify and apply heraldry upgrade
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from hashlib import sha256, sha1
+          import json
+          archive = Path('NOMURA_GitHub_Upload_08_Heraldry.zip')
+          assert sha256(archive.read_bytes()).hexdigest() == '16631dca044c563353497908d1b3ac0bb651c62b1a9e252c1aa19f6e20ba2992'
+          existing = {
+              'app.js':'89be43630ec8f9a5301bcabf2be3fb2f369ccf6d',
+              'artwork.html':'ed83a79342e6d84ded077b41f1a3b9a4969e0b9f',
+              'explore.html':'5ba8423d7104c9626170a485f4aa41d6fea258b2',
+              'index.html':'f359af2f759190a67243417711d3b62fb8ae46fe',
+              'public-manifest.json':'dcae319d5b0a1979d7374a21416612508150a154',
+              'regions.html':'5a74422f01165301ae7df19c7f9805e02019cde8',
+              'v19-gallery.js':'3b66ddab46f7b7a7714266eceebc4a99f4c346e0',
+          }
+          new = {'gallery-data.js','heraldry-data.js','heraldry.css','heraldry.html'} | {'assets/heraldry/'+r+'.webp' for r in ['hrafnheim','aurelith','first_crown','qasravan','thalassyr','veyrath','vespera']}
+          with ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert len(z.namelist()) == 18
+              assert set(z.namelist()) == {'nomura/'+p for p in set(existing)|new}
+              for name, digest in existing.items():
+                  p = Path('nomura')/name
+                  data = p.read_bytes()
+                  if data == z.read(str(p)): continue
+                  assert sha1(f'blob {len(data)}'.encode()+bytes([0])+data).hexdigest() == digest, f'Changed base: {name}'
+              for name in new:
+                  p = Path('nomura')/name
+                  assert not p.exists() or p.read_bytes() == z.read(str(p)), f'Existing new path: {name}'
+              manifest = json.loads(z.read('nomura/public-manifest.json'))
+              assert len(manifest) == 306
+              assert all(a['public_allowed'] is True for a in manifest)
+              for a in manifest:
+                  path = 'nomura/'+a['relative_path']
+                  data = z.read(path) if path in z.namelist() else Path(path).read_bytes()
+                  assert sha256(data).hexdigest() == a['sha256'], path
+              for name in z.namelist():
+                  p = Path(name)
+                  p.parent.mkdir(parents=True, exist_ok=True)
+                  p.write_bytes(z.read(name))
+          print('Verified 7 crests and all 306 manifest assets.')
+          PY
+          for file in nomura/*.js; do node --check "$file"; done
+      - name: Create isolated deployment branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "nomura-v20-deploy-${GITHUB_RUN_ID}"
+          git add -- nomura
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Install illustrated heraldry and curate the Nomura gallery"
+          git push origin HEAD
