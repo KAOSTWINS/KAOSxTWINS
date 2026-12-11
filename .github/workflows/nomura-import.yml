@@ -1,0 +1,68 @@
+name: Import Nomura Grand Archive
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/nomura-import.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nomura-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify and assemble all seven public website packages
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          from hashlib import sha1
+          import re
+          expected = [
+              'a822730a1c01f63f8ac298b28ec8ffdc4bc6382e',
+              '0c6405978cc4dc130e5c357a0e6d6ccdc52701fe',
+              '35c3df3742c6a2265dbb81533222d322744f8513',
+              'c7fe80e4a7960239629746fe16e95a682a6f398c',
+              '13760a7f73398bab41139ee3c5c9f4718de4b158',
+              'bdd37060c3daa3542e2134b01c215dc0360305df',
+              '34f1bd6e900c7dd694d2f300e08c5aad2bfb0cfe',
+          ]
+          items = {}
+          for i, digest in enumerate(expected, 1):
+              path = Path(f'NOMURA_GitHub_Upload_{i:02}.zip')
+              data = path.read_bytes()
+              assert sha1(f'blob {len(data)}\\0'.encode().replace(b'\\0', bytes([0])) + data).hexdigest() == digest, path
+              with ZipFile(path) as z:
+                  assert z.testzip() is None
+                  for entry in z.infolist():
+                      name = entry.filename
+                      p = PurePosixPath(name)
+                      assert not p.is_absolute() and '..' not in p.parts and not entry.is_dir(), name
+                      assert name == '.nojekyll' or re.fullmatch(r'(?:[A-Za-z0-9_-]+\\.(?:html|css|js|svg|md)|art/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.(?:webp|svg))', name), name
+                      assert entry.file_size < 25_000_000, name
+                      items[name] = z.read(entry)
+          required = {'index.html', 'fieldguide.html', 'regions.html', 'registry.html', 'culture.html', 'market.html', 'guild.html', 'explore.html', 'app.js', 'data.js', 'style.css'}
+          assert required <= items.keys()
+          assert len(items) == 60, len(items)
+          target = Path('nomura')
+          for name, data in items.items():
+              dest = target / name
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              dest.write_bytes(data)
+          print('Assembled', len(items), 'verified public website files')
+          PY
+          for file in nomura/*.js; do node --check "$file"; done
+      - name: Commit isolated deployment branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "nomura-deploy-${GITHUB_RUN_ID}"
+          git add -- nomura
+          git commit -m "Build Nomura Grand Archive from seven verified packages"
+          git push origin HEAD
