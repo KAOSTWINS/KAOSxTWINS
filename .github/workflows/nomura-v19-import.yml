@@ -1,0 +1,73 @@
+name: Import Nomura V19 illustrated archive
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'NOMURA_V19_Assets_01.zip'
+      - 'NOMURA_V19_Assets_02.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nomura-v19-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify and install both public asset batches
+        id: install
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          from hashlib import sha256
+          import json, os
+          archives = {
+              'NOMURA_V19_Assets_01.zip': '895f51a74d75700942560ebacc41e26e65404ca7afdae0f3e51aca5f58f1c372',
+              'NOMURA_V19_Assets_02.zip': '7b003d7bbf290fdbde6cbcc9e37da718cecd08f83e7b75c32400d32594fa25db',
+          }
+          if not all(Path(x).is_file() for x in archives):
+              print('Both upload batches are required; no changes made.')
+              raise SystemExit(0)
+          items = {}
+          for name, digest in archives.items():
+              assert sha256(Path(name).read_bytes()).hexdigest() == digest, name
+              with ZipFile(name) as z:
+                  assert z.testzip() is None
+                  for entry in z.infolist():
+                      p = PurePosixPath(entry.filename)
+                      assert not p.is_absolute() and '..' not in p.parts and p.parts[0] == 'nomura' and not entry.is_dir()
+                      assert entry.filename not in items and entry.file_size < 25_000_000
+                      items[entry.filename] = z.read(entry)
+          assert len(items) == 314
+          manifest = json.loads(items['nomura/public-manifest.json'])
+          assert len(manifest) == 299
+          for asset in manifest:
+              assert asset['public_allowed'] is True
+              p = asset['relative_path']
+              assert p.startswith('assets/')
+              assert sha256(items['nomura/'+p]).hexdigest() == asset['sha256'], p
+          for path, data in items.items():
+              p = Path(path)
+              p.parent.mkdir(parents=True, exist_ok=True)
+              p.write_bytes(data)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              print('ready=true', file=output)
+          PY
+      - name: Validate JavaScript
+        if: steps.install.outputs.ready == 'true'
+        run: for file in nomura/*.js; do node --check "$file"; done
+      - name: Create isolated deployment branch
+        if: steps.install.outputs.ready == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "nomura-v19-deploy-${GITHUB_RUN_ID}"
+          git add -- nomura
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Integrate Nomura V19 public artwork and illustrated pages"
+          git push origin HEAD
