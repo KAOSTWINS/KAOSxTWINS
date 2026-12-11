@@ -1,0 +1,74 @@
+name: Publish KAOSTWINS websites
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.github/workflows/kaostwins-pages.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stage the public site without installation archives
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from shutil import copy2
+          from fnmatch import fnmatchcase
+          import subprocess
+          patterns = [
+              'BLACKGLASS_V8_DREAMSCAPES.zip',
+              'BloodFeud_Artwork_Part_*.zip',
+              'BloodFeud_Website_Skeleton.zip',
+              'Emi_After_Dark_Expansion.zip',
+              'Emi_Website_Part_*.zip',
+              'FABLE_Portrait_Replacements_GitHub.zip',
+              'FABLE_Website_Artwork_Part_*.zip',
+              'NOMURA_GitHub_Upload_*.zip',
+              'NOMURA_GitHub_Complete_*.zip',
+          ]
+          files = subprocess.check_output(['git','ls-files','-z']).decode().split(chr(0))
+          stage = Path('_site')
+          stage.mkdir()
+          total = skipped = 0
+          for name in filter(None, files):
+              p = Path(name)
+              if p.parts[0] == '.github':
+                  continue
+              if len(p.parts) == 1 and any(fnmatchcase(name, pat) for pat in patterns):
+                  skipped += p.stat().st_size
+                  continue
+              if not p.is_file() or p.is_symlink():
+                  raise RuntimeError(f'Unexpected tracked path: {name}')
+              dest = stage / p
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              copy2(p, dest)
+              total += dest.stat().st_size
+          for page in ['index.html', 'nomura/index.html', 'fable/index.html', 'blood-feud/index.html']:
+              assert (stage / page).is_file(), page
+          (stage / '.nojekyll').touch()
+          print(f'Staged {total:,} bytes; excluded {skipped:,} bytes of root installation ZIPs.')
+          assert total < 900_000_000, 'Public site exceeds the 900 MB safety budget.'
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy public site
+        id: deployment
+        uses: actions/deploy-pages@v4
