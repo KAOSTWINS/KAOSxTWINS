@@ -1,0 +1,47 @@
+{
+  "base": "azharat_district_plan_v03.webp",
+  "view_box": [
+    0,
+    0,
+    1536,
+    1024
+  ],
+  "coordinates": "normalized 0–1 from top left",
+  "places": [
+    {
+      "id": "azharat_seven_royal_gardens",
+      "label": "Seven Royal Gardens",
+      "x": 0.51,
+      "y": 0.22,
+      "status": "proposed placement"
+    },
+    {
+      "id": "azharat_alchemical_quarter",
+      "label": "Alchemical Quarter",
+      "x": 0.16,
+      "y": 0.34,
+      "status": "proposed placement"
+    },
+    {
+      "id": "azharat_silk_bazaar",
+      "label": "Silk Bazaar",
+      "x": 0.8,
+      "y": 0.45,
+      "status": "proposed placement"
+    },
+    {
+      "id": "azharat_palace_canals",
+      "label": "Palace Canals",
+      "x": 0.25,
+      "y": 0.72,
+      "status": "proposed placement"
+    },
+    {
+      "id": "azharat_river_gates",
+      "label": "River gates",
+      "x": 0.8,
+      "y": 0.76,
+      "status": "proposed placement"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "base": "lethara_district_plan_v03.webp",
+  "view_box": [
+    0,
+    0,
+    1536,
+    1024
+  ],
+  "coordinates": "normalized 0–1 from top left",
+  "places": [
+    {
+      "id": "lethara_first_grove",
+      "label": "First Grove",
+      "x": 0.52,
+      "y": 0.12,
+      "status": "proposed placement"
+    },
+    {
+      "id": "lethara_living_archive",
+      "label": "Living Archive",
+      "x": 0.22,
+      "y": 0.39,
+      "status": "proposed placement"
+    },
+    {
+      "id": "lethara_bloomhouse_gardens",
+      "label": "Bloomhouse Gardens",
+      "x": 0.81,
+      "y": 0.32,
+      "status": "proposed placement"
+    },
+    {
+      "id": "lethara_rootmarket",
+      "label": "Rootmarket",
+      "x": 0.23,
+      "y": 0.75,
+      "status": "proposed placement"
+    },
+    {
+      "id": "lethara_elevated_root_bridges",
+      "label": "Elevated root bridges",
+      "x": 0.75,
+      "y": 0.75,
+      "status": "proposed placement"
+    }
+  ]
+}

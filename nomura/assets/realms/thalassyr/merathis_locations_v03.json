@@ -1,0 +1,47 @@
+{
+  "base": "merathis_district_plan_v03.webp",
+  "view_box": [
+    0,
+    0,
+    1536,
+    1024
+  ],
+  "coordinates": "normalized 0–1 from top left",
+  "places": [
+    {
+      "id": "merathis_surface_harbour",
+      "label": "Surface Harbour",
+      "x": 0.76,
+      "y": 0.13,
+      "status": "proposed placement"
+    },
+    {
+      "id": "merathis_pearl_district",
+      "label": "Pearl District",
+      "x": 0.2,
+      "y": 0.34,
+      "status": "proposed placement"
+    },
+    {
+      "id": "merathis_submerged_archives",
+      "label": "Submerged archives",
+      "x": 0.74,
+      "y": 0.39,
+      "status": "proposed placement"
+    },
+    {
+      "id": "merathis_abyssal_gate",
+      "label": "Abyssal Gate",
+      "x": 0.23,
+      "y": 0.78,
+      "status": "proposed placement"
+    },
+    {
+      "id": "merathis_air_filled_guest_quarter",
+      "label": "Air-filled guest quarter",
+      "x": 0.77,
+      "y": 0.77,
+      "status": "proposed placement"
+    }
+  ]
+}
