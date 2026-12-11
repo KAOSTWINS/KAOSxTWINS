@@ -37,14 +37,14 @@ jobs:
           for i, digest in enumerate(expected, 1):
               path = Path(f'NOMURA_GitHub_Upload_{i:02}.zip')
               data = path.read_bytes()
-              assert sha1(f'blob {len(data)}\\0'.encode().replace(b'\\0', bytes([0])) + data).hexdigest() == digest, path
+              assert sha1(f'blob {len(data)}'.encode() + bytes([0]) + data).hexdigest() == digest, path
               with ZipFile(path) as z:
                   assert z.testzip() is None
                   for entry in z.infolist():
                       name = entry.filename
                       p = PurePosixPath(name)
                       assert not p.is_absolute() and '..' not in p.parts and not entry.is_dir(), name
-                      assert name == '.nojekyll' or re.fullmatch(r'(?:[A-Za-z0-9_-]+\\.(?:html|css|js|svg|md)|art/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.(?:webp|svg))', name), name
+                      assert name == '.nojekyll' or re.fullmatch(r'(?:[A-Za-z0-9_-]+[.](?:html|css|js|svg|md)|art/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+[.](?:webp|svg))', name), name
                       assert entry.file_size < 25_000_000, name
                       items[name] = z.read(entry)
           required = {'index.html', 'fieldguide.html', 'regions.html', 'registry.html', 'culture.html', 'market.html', 'guild.html', 'explore.html', 'app.js', 'data.js', 'style.css'}
