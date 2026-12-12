@@ -1,0 +1,1 @@
+window.NOMURA_LIBRARY_READY=false;

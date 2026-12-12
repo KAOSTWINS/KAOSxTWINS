@@ -34,6 +34,7 @@ jobs:
               'NOMURA_GitHub_Upload_*.zip',
               'NOMURA_GitHub_Complete_*.zip',
               'NOMURA_V19_Assets_*.zip',
+              'NOMURA_Library_Upload_*.zip',
           ]
           files = subprocess.check_output(['git','ls-files','-z']).decode().split(chr(0))
           stage = Path('_site')
@@ -97,12 +98,55 @@ jobs:
           for page in ['five-fools.html', 'storybook.html', 'afterdark.html', 'five-fools.css', 'five-fools.js']:
               assert (stage / 'nomura' / page).is_file(), page
           print(f'Verified {len(verified)} V21 assets against release manifests.')
+          # Library release: keep the previous site usable during partial uploads.
+          library_zips = [Path(f'NOMURA_Library_Upload_{i:02}.zip') for i in (1, 2)]
+          if all(p.is_file() for p in library_zips):
+              library_prefix = 'nomura/assets/library/'
+              library_files = {}
+              for archive in library_zips:
+                  with ZipFile(archive) as z:
+                      assert z.testzip() is None, archive
+                      for member in z.infolist():
+                          if member.is_dir(): continue
+                          name = member.filename
+                          p = Path(name)
+                          assert name.startswith(library_prefix) and '..' not in p.parts and not p.is_absolute(), name
+                          assert name not in library_files and p.suffix in {'.webp','.pdf','.json'}, name
+                          library_files[name] = z.read(member)
+              manifest_name = library_prefix + 'manifest.json'
+              library_manifest = json.loads(library_files[manifest_name])
+              assert len(library_manifest) == 89
+              expected_library = {library_prefix + slug + f'/{i:03}.webp' for slug, count in [('before-wagon',13),('seven-powers',72)] for i in range(1,count+1)}
+              expected_library |= {library_prefix + slug + '/cover-thumb.webp' for slug in ['before-wagon','seven-powers']}
+              expected_library |= {library_prefix + slug + '.pdf' for slug in ['before-wagon','seven-powers']}
+              assert set(library_files) == expected_library | {manifest_name}
+              assert {a['path'] for a in library_manifest} == expected_library
+              for a in library_manifest:
+                  data = library_files[a['path']]
+                  assert len(data) == a['bytes'] and sha256(data).hexdigest() == a['sha256'], a['path']
+              for name,data in library_files.items():
+                  dest = stage / name
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  if dest.exists():
+                      assert dest.read_bytes() == data, name
+                  else:
+                      dest.write_bytes(data)
+                      total += len(data)
+              ready = stage / 'nomura/library-ready.js'
+              total -= ready.stat().st_size
+              ready.write_text('window.NOMURA_LIBRARY_READY=true;\n')
+              total += ready.stat().st_size
+              print('Verified 85 illustrated pages, 2 thumbnails and 2 PDF editions.')
+          else:
+              print('Library assets not fully uploaded; existing storybook remains available.')
           for page in ['index.html', 'nomura/index.html', 'fable/index.html', 'blood-feud/index.html']:
               assert (stage / page).is_file(), page
           (stage / '.nojekyll').touch()
           print(f'Staged {total:,} bytes; excluded {skipped:,} bytes of root installation ZIPs.')
-          assert total < 950_000_000, 'Public site exceeds the 950 MB safety budget.'
+          assert total < 975_000_000, 'Public site exceeds the 975 MB safety budget.'
           PY
+      - name: Check library reader JavaScript
+        run: node --check nomura/library.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

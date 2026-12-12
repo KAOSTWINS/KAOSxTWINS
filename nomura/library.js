@@ -1,0 +1,19 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const books={
+ 'before-wagon':{title:'The World Before the Wagon',count:13,chapters:[[1,'Front cover'],[2,'Torben Falk · Hrafnheim'],[5,'Isidore Vassali · Aurelith'],[8,'Nayel Benamar · Thalassyr'],[11,'Prince Ziyad · Qasravan']]},
+ 'seven-powers':{title:"A Traveller's Guide to the Seven Powers",count:72,chapters:[[1,'Front cover'],[2,'I · Hrafnheim'],[12,'II · Aurelith'],[22,'III · Qasravan'],[32,'IV · Thalassyr'],[42,'V · Veyrath'],[52,'VI · Vespera'],[62,'VII · First Crown'],[72,'Back cover']]}
+};
+const base='assets/library/';let active=null,page=1;
+const path=(slug,n)=>base+slug+'/'+String(n).padStart(3,'0')+'.webp';
+const ready=window.NOMURA_LIBRARY_READY===true;
+if(ready){$('lib-pending').hidden=true;document.querySelectorAll('[data-volume]').forEach(el=>el.hidden=false);document.querySelectorAll('[data-cover]').forEach(im=>{im.src=base+im.dataset.cover+'/cover-thumb.webp';im.loading='lazy';im.decoding='async'});}
+function openBook(slug,n=1){if(!ready||!books[slug])return;active=slug;const b=books[slug];$('shelf').hidden=true;$('lib-reader').hidden=false;$('lib-title').textContent=b.title;$('lib-pdf').href=base+slug+'.pdf';$('lib-chapter').replaceChildren();for(const [p,name] of b.chapters){const opt=document.createElement('option');opt.value=p;opt.textContent=name;$('lib-chapter').append(opt)}$('lib-jump').max=b.count;$('lib-progress').max=b.count;go(n,false);$('lib-back').focus();window.scrollTo(0,0);}
+function go(n,animate=true){if(!active)return;const b=books[active];page=Math.max(1,Math.min(b.count,Math.floor(Number(n)||1)));const im=$('lib-page');im.src=path(active,page);im.alt=b.title+' · page '+page;const stage=$('lib-stage');stage.classList.remove('turn');if(animate){void stage.offsetWidth;stage.classList.add('turn')}$('lib-count').textContent=page===1?'Front cover':active==='seven-powers'&&page===72?'Back cover':'Page '+page+' / '+b.count;$('lib-jump').value=page;$('lib-progress').value=page;$('lib-chapter').value=b.chapters.filter(c=>c[0]<=page).at(-1)[0];$('lib-first').disabled=$('lib-prev').disabled=page===1;$('lib-last').disabled=$('lib-next').disabled=page===b.count;$('lib-next').textContent=page===1?'Open book →':'Next →';if(page<b.count){const next=new Image();next.src=path(active,page+1)}history.replaceState(null,'','#'+active+'/'+page);}
+function shelf(){active=null;$('lib-reader').hidden=true;$('shelf').hidden=false;history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);}
+document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>openBook(el.dataset.open)));
+$('lib-back').onclick=shelf;$('lib-first').onclick=()=>go(1);$('lib-prev').onclick=()=>go(page-1);$('lib-next').onclick=()=>go(page+1);$('lib-last').onclick=()=>go(books[active].count);$('lib-go').onclick=()=>go($('lib-jump').value);$('lib-jump').addEventListener('keydown',e=>{if(e.key==='Enter')go(e.target.value)});$('lib-chapter').onchange=e=>go(e.target.value);
+$('lib-zoom').onclick=()=>{if(!active)return;$('lib-large').src=path(active,page);$('lib-large').alt=$('lib-page').alt;$('lib-original').href=path(active,page);$('lib-dialog').showModal()};$('lib-close').onclick=()=>$('lib-dialog').close();
+document.addEventListener('keydown',e=>{if(!active||$('lib-dialog').open||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();go(page+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(page-1)}});
+let sx=0,sy=0;$('lib-stage').addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});$('lib-stage').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(page+(dx<0?1:-1))},{passive:true});
+const [slug,n]=location.hash.slice(1).split('/');if(ready&&books[slug])openBook(slug,n);
