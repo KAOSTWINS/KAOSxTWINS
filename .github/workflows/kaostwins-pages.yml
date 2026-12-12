@@ -35,6 +35,7 @@ jobs:
               'NOMURA_GitHub_Complete_*.zip',
               'NOMURA_V19_Assets_*.zip',
               'NOMURA_Library_Upload_*.zip',
+              'nomura_field_guide_v01.zip',
           ]
           files = subprocess.check_output(['git','ls-files','-z']).decode().split(chr(0))
           stage = Path('_site')
