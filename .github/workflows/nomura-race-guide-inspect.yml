@@ -1,0 +1,33 @@
+name: Inspect Nomura race guide
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nomura-race-guide-inspect.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect source archive without publishing it
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import PurePosixPath
+          from hashlib import sha256
+          from pathlib import Path
+          p=Path('nomura_field_guide_v01.zip')
+          print('SOURCE SHA256:',sha256(p.read_bytes()).hexdigest())
+          with ZipFile(p) as z:
+              assert z.testzip() is None
+              for i in z.infolist():
+                  print('MEMBER',repr(i.filename),i.file_size)
+              for i in z.infolist():
+                  if i.is_dir(): continue
+                  if PurePosixPath(i.filename).suffix.lower() in {'.md','.txt','.json','.csv','.html'} and i.file_size < 200000:
+                      print('TEXT START',repr(i.filename))
+                      print(z.read(i).decode('utf-8',errors='replace')[:35000])
+                      print('TEXT END')
+          PY
