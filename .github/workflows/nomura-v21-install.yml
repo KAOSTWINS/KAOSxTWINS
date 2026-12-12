@@ -1,0 +1,82 @@
+name: Install Nomura V21 artwork
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nomura-v21-install.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nomura-v21-install
+  cancel-in-progress: false
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install and verify campaign assets and static gallery data
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from hashlib import sha256
+          import json
+          prefix = 'nomura/assets/five-fools/'
+          seen = {}
+          for i in range(9,13):
+              paths = list(Path('.').glob(f'NOMURA_GitHub_Upload_{i:02}_V21_*.zip'))
+              assert len(paths) == 1, paths
+              with ZipFile(paths[0]) as z:
+                  assert z.testzip() is None
+                  for member in z.infolist():
+                      if member.is_dir(): continue
+                      name = member.filename
+                      p = Path(name)
+                      assert name.startswith(prefix) and '..' not in p.parts and not p.is_absolute() and name not in seen
+                      seen[name] = z.read(member)
+          verified = set()
+          groups = []
+          for manifest, mature, count in [('manifest.json', False, 101), ('after_dark/manifest.json', True, 24)]:
+              records = json.loads(seen[prefix+manifest])['assets']
+              assert len(records) == count
+              for a in records:
+                  name = prefix+a['relative_path']
+                  assert name not in verified and a['mature_gallery'] is mature
+                  assert len(seen[name]) == a['byte_size'] and sha256(seen[name]).hexdigest() == a['sha256']
+                  verified.add(name)
+              groups.append(records)
+          assert set(seen) == verified | {prefix+'manifest.json',prefix+'after_dark/manifest.json'}
+          for name,data in seen.items():
+              p=Path(name)
+              p.parent.mkdir(parents=True,exist_ok=True)
+              assert not p.exists() or p.read_bytes()==data, name
+              p.write_bytes(data)
+          Path('nomura/five-fools-data.js').write_text('window.FF_ARTWORK='+json.dumps(groups,ensure_ascii=True,separators=(',',':'))+';\n')
+          p=Path('nomura/five-fools.js')
+          s=p.read_text()
+          old="const r=await fetch(base+(night?'after_dark/':'')+'manifest.json');if(!r.ok)throw Error('Gallery unavailable');const m=await r.json();"
+          new="const m={assets:window.FF_ARTWORK[night?1:0]};"
+          assert old in s or new in s
+          p.write_text(s.replace(old,new))
+          for page in ['five-fools.html','afterdark.html','storybook.html']:
+              p=Path('nomura')/page
+              s=p.read_text()
+              old='<script defer src="five-fools.js"></script>'
+              new='<script defer src="five-fools-data.js?v=21.1"></script><script defer src="five-fools.js?v=21.1"></script>'
+              assert old in s or new in s
+              p.write_text(s.replace(old,new))
+          print(f'Installed {len(verified)} verified assets and embedded both gallery lists.')
+          PY
+          node --check nomura/five-fools.js
+          node --check nomura/five-fools-data.js
+      - name: Publish isolated repair branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "nomura-v21-repair-${GITHUB_RUN_ID}"
+          git add -- nomura
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Install verified V21 artwork and remove gallery manifest fetch dependency"
+          git push origin HEAD
