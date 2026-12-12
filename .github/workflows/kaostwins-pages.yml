@@ -136,6 +136,11 @@ jobs:
               total -= ready.stat().st_size
               ready.write_text('window.NOMURA_LIBRARY_READY=true;\n')
               total += ready.stat().st_size
+              html = stage / 'nomura/library.html'
+              old_html = html.read_bytes()
+              new_html = old_html.replace(b'src="library-ready.js"', b'src="library-ready.js?v=1-ready"')
+              html.write_bytes(new_html)
+              total += len(new_html) - len(old_html)
               print('Verified 85 illustrated pages, 2 thumbnails and 2 PDF editions.')
           else:
               print('Library assets not fully uploaded; existing storybook remains available.')
