@@ -147,12 +147,17 @@ jobs:
               print('Library assets not fully uploaded; existing storybook remains available.')
           for page in ['index.html', 'nomura/index.html', 'fable/index.html', 'blood-feud/index.html']:
               assert (stage / page).is_file(), page
+          for key in ['vaelari','tharn','nymari','ashari','humans','interkin']:
+              assert (stage / 'nomura/assets/race-guide' / (key+'.webp')).is_file(), key
+          assert (stage / 'nomura/race-guide.css').is_file()
           (stage / '.nojekyll').touch()
           print(f'Staged {total:,} bytes; excluded {skipped:,} bytes of root installation ZIPs.')
           assert total < 975_000_000, 'Public site exceeds the 975 MB safety budget.'
           PY
-      - name: Check library reader JavaScript
-        run: node --check nomura/library.js
+      - name: Check archive and library JavaScript
+        run: |
+          node --check nomura/app.js
+          node --check nomura/library.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
