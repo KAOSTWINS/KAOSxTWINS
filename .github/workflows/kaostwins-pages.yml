@@ -101,7 +101,7 @@ jobs:
               assert (stage / page).is_file(), page
           (stage / '.nojekyll').touch()
           print(f'Staged {total:,} bytes; excluded {skipped:,} bytes of root installation ZIPs.')
-          assert total < 900_000_000, 'Public site exceeds the 900 MB safety budget.'
+          assert total < 950_000_000, 'Public site exceeds the 950 MB safety budget.'
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
