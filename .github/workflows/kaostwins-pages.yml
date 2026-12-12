@@ -52,6 +52,51 @@ jobs:
               dest.parent.mkdir(parents=True, exist_ok=True)
               copy2(p, dest)
               total += dest.stat().st_size
+          # Install only the four public web asset bundles into the published site.
+          from zipfile import ZipFile
+          from hashlib import sha256
+          import json
+          prefix = 'nomura/assets/five-fools/'
+          archives = [
+              'NOMURA_GitHub_Upload_09_V21_Storybook_Launch.zip',
+              'NOMURA_GitHub_Upload_10_V21_Scenes_World.zip',
+              'NOMURA_GitHub_Upload_11_V21_Companions_Moments.zip',
+              'NOMURA_GitHub_Upload_12_V21_After_Dark.zip',
+          ]
+          seen = set()
+          for archive in archives:
+              with ZipFile(archive) as z:
+                  assert z.testzip() is None, archive
+                  for member in z.infolist():
+                      if member.is_dir(): continue
+                      name = member.filename
+                      p = Path(name)
+                      assert name.startswith(prefix) and '..' not in p.parts and not p.is_absolute(), name
+                      assert name not in seen and p.suffix in {'.webp','.svg','.png','.gif','.mp4','.json'}, name
+                      seen.add(name)
+                      data = z.read(member)
+                      dest = stage / p
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      if dest.exists():
+                          assert dest.read_bytes() == data, name
+                      else:
+                          dest.write_bytes(data)
+                          total += len(data)
+          verified = set()
+          for manifest, mature, expected in [('manifest.json', False, 101), ('after_dark/manifest.json', True, 24)]:
+              records = json.loads((stage / prefix / manifest).read_text())['assets']
+              assert len(records) == expected
+              for record in records:
+                  name = prefix + record['relative_path']
+                  assert name in seen and name not in verified and record['mature_gallery'] is mature, name
+                  assert (stage / name).stat().st_size == record['byte_size'], name
+                  assert sha256((stage / name).read_bytes()).hexdigest() == record['sha256'], name
+                  verified.add(name)
+          assert seen == verified | {prefix+'manifest.json', prefix+'after_dark/manifest.json'}
+          assert len(list((stage / prefix / 'storybook').glob('*.webp'))) == 20
+          for page in ['five-fools.html', 'storybook.html', 'afterdark.html', 'five-fools.css', 'five-fools.js']:
+              assert (stage / 'nomura' / page).is_file(), page
+          print(f'Verified {len(verified)} V21 assets against release manifests.')
           for page in ['index.html', 'nomura/index.html', 'fable/index.html', 'blood-feud/index.html']:
               assert (stage / page).is_file(), page
           (stage / '.nojekyll').touch()
