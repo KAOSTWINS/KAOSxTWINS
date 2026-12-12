@@ -1,0 +1,45 @@
+name: Install Nomura race guide illustrations
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nomura-race-guide-install.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify source and extract six web-ready illustrations
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          from hashlib import sha256
+          p=Path('nomura_field_guide_v01.zip')
+          assert sha256(p.read_bytes()).hexdigest()=='9806a1a1525ecb010ccea4baf788addf5dcfcd6722a7893057882d6d7696e0d1'
+          names=['nymari','vaelari','tharn','ashari','humans','interkin']
+          with ZipFile(p) as z:
+              assert z.testzip() is None
+              expected={f'{fmt}/nomura_guide_{name}.{fmt}' for name in names for fmt in ['png','webp']}
+              assert set(z.namelist())==expected
+              for name in names:
+                  data=z.read(f'webp/nomura_guide_{name}.webp')
+                  assert data[:4]==b'RIFF' and data[8:12]==b'WEBP'
+                  out=Path(f'nomura/assets/race-guide/{name}.webp')
+                  out.parent.mkdir(parents=True,exist_ok=True)
+                  assert not out.exists() or out.read_bytes()==data
+                  out.write_bytes(data)
+                  print(name,len(data),sha256(data).hexdigest())
+          PY
+      - name: Commit illustrations on review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "nomura-race-guide-${GITHUB_RUN_ID}"
+          git add nomura/assets/race-guide
+          git commit -m "Install six verified race field guide plates"
+          git push origin HEAD
