@@ -45,6 +45,10 @@ jobs:
               p = Path(name)
               if p.parts[0] == '.github':
                   continue
+              # Balta's large recordings are streamed from pinned public Git blobs.
+              if p.parts[:2] == ('balta', 'media'):
+                  skipped += p.stat().st_size
+                  continue
               if len(p.parts) == 1 and any(fnmatchcase(name, pat) for pat in patterns):
                   skipped += p.stat().st_size
                   continue
@@ -153,7 +157,7 @@ jobs:
               assert (stage / 'nomura/assets/race-guide' / (key+'.webp')).is_file(), key
           assert (stage / 'nomura/race-guide.css').is_file()
           (stage / '.nojekyll').touch()
-          print(f'Staged {total:,} bytes; excluded {skipped:,} bytes of root installation ZIPs.')
+          print(f'Staged {total:,} bytes; excluded {skipped:,} bytes of installation ZIPs and externally streamed media.')
           assert total < 975_000_000, 'Public site exceeds the 975 MB safety budget.'
           PY
       - name: Check archive and library JavaScript

@@ -73,6 +73,7 @@ function renderHeadlines(){
  section('The evidence','Three images that made an entire internet collectively lose its mind.',gallery([photo('PH01','The window seat','Passenger candid'),photo('PH02','That soft stare','Viral footage'),photo('PH04','Mamá, compra el vestido','The television moment'),photo('PH11','The red-carpet rumour','Valentina and Balta')]))+
  section('Choose your opening','Start with the stranger on the flight, or with the aftermath three days later.','<div class="split"><div class="panel">'+img('DS01','Empty window row on a Miami–Madrid flight','feature-pic')+'<h3>The Window Seat</h3><p>28 November 2026. Onboard the overnight flight. The first words from your seatmate are about a very small man in a dressing gown.</p><p class="muted">Opening A</p>'+playStory("Play this story","blue")+'</div><div class="panel">'+img('DS02','Empty Madrid dressing room','feature-pic')+'<h3>Congratulations, Apparently</h3><p>1 December 2026. The press thinks you are engaged. Balta is searching for the right words to apologise.</p><p class="muted">Opening B</p>'+playStory("Play this story","blue")+'</div></div>')
 }
+const baltaMedia='https://raw.githubusercontent.com/KAOSTWINS/KAOSxTWINS/2837846ceb83c645873d015350e3e6cd8596dd87/balta/media/';
 let soundtrackLoad=null,soundtrackObjectUrl=null;
 function releaseSoundtrack(){
  if(soundtrackLoad){soundtrackLoad.abort();soundtrackLoad=null}
@@ -85,7 +86,7 @@ async function loadSoundtrack(){
  const sizes=[7000000,7000000,7000000,7000000,7000000,7000000,6815116];let loaded=0;
  try{
   const chunks=await Promise.all(sizes.map(async(expected,i)=>{
-   const response=await fetch('media/soundtrack.part0'+i,{signal:job.signal});
+   const response=await fetch(baltaMedia+'soundtrack.part0'+i,{signal:job.signal});
    if(!response.ok)throw Error('Video download failed');
    const bytes=await response.arrayBuffer();if(bytes.byteLength!==expected)throw Error('Incomplete video download');
    loaded+=bytes.byteLength;if(status.isConnected)status.textContent=Math.round(loaded/48815116*100)+'% loaded';
@@ -109,7 +110,7 @@ const baltaTracks=[
 ];
 function trackCard(t,hero=false){
  const [file,title,release,cover]=t;
- return '<article class="balta-track'+(hero?' balta-featured':'')+'">'+img(cover,title+' artwork')+'<div class="track-body"><p class="track-release">'+esc(release)+'</p><h3>'+esc(title)+'</h3><audio controls preload="none" aria-label="Listen to '+esc(title)+'" src="media/'+file+'.mp3">Your browser does not support audio playback.</audio></div></article>';
+ return '<article class="balta-track'+(hero?' balta-featured':'')+'">'+img(cover,title+' artwork')+'<div class="track-body"><p class="track-release">'+esc(release)+'</p><h3>'+esc(title)+'</h3><audio controls preload="none" aria-label="Listen to '+esc(title)+'" src="'+baltaMedia+file+'.mp3">Your browser does not support audio playback.</audio></div></article>';
 }
 function renderMusic(){
  const albums=[['MU01','De Puertas Adentro','2022 · Debut album','Seis Mil · Domingo · Spanish pop & acoustic'],['MU02','Sin Vergüenza','2026 · Second album','Qué Calor · La Vecina · Bésame Otra Vez · Tengo Hambre · Camarón con Gafas · Mala Idea · Quédate · Todo el Mundo · Que Retumbe el Bajo'],['MU03','Navidad Para Dos','Christmas commission · 2026','Balta Heredia & Valentina de la Vega'],['MU04','From the vault','Unreleased recording sleeve','Twenty Winters, Twenty Letters'],['MU05','No Me Cabe','Unreleased idea','A chorus he is still working out']];
