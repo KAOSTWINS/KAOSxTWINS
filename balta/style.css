@@ -6,3 +6,20 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media print{body{background:white;color:black}.mast,footer,#phone-button,#toast,.scene,.ornament,.buttons,.notice,.ring-box{display:none!important}.contract{border:0;box-shadow:none;max-width:100%;background:white}.desk-stage{display:block;background:white;border:none;box-shadow:none;padding:0}.wrap{width:100%}.section{padding:0}.contract input,.contract textarea{border:0;background:transparent}#main>*:not(.print-area){display:none}.print-area .contract{break-inside:avoid}}
 #night-keepsakes img{width:85px;height:85px;object-fit:contain}
+
+/* Balta's released recordings */
+.track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.balta-track{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:20px;padding:18px;background:#14304f;color:#fff4df;border:1px solid #c1a36a;box-shadow:var(--shadow);border-radius:4px}
+.balta-track>img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #e0bc7a}
+.track-body{min-width:0}.track-release{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:bold;color:#f5d092;margin:0 0 5px}
+.balta-track h3{font:500 27px/1.1 var(--serif);margin:0 0 12px;color:#fff4df}
+.balta-track audio{display:block;width:100%;max-width:100%;height:48px}
+.balta-featured{grid-template-columns:minmax(150px,240px) minmax(0,1fr);padding:25px;gap:30px}
+.balta-featured h3{font-size:clamp(32px,5vw,55px)}
+.soundtrack-frame{background:#14304f;color:#fff4df;border:1px solid #c1a36a;box-shadow:var(--shadow);padding:12px;border-radius:4px}
+.soundtrack-frame video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.soundtrack-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 8px 5px}
+.soundtrack-cta h3{margin:0;font:500 27px var(--serif)}
+@media(max-width:780px){.track-grid{grid-template-columns:1fr}}
+@media(max-width:460px){.balta-track,.balta-featured{grid-template-columns:68px minmax(0,1fr);gap:12px;padding:12px}.balta-track h3,.balta-featured h3{font-size:24px}.balta-track audio{height:42px}.soundtrack-cta h3{font-size:24px}}
+.soundtrack-loader{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 8px 0;color:#f5d092;font-size:13px}.soundtrack-loader [hidden]{display:none!important}
