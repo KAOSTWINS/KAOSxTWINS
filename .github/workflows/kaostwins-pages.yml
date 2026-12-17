@@ -54,7 +54,7 @@ jobs:
               dest.parent.mkdir(parents=True, exist_ok=True)
               copy2(p, dest)
               total += dest.stat().st_size
-          # Install only the four public web asset bundles into the published site.
+          # Install available public web asset bundles, or verify the already tracked extracted assets.
           from zipfile import ZipFile
           from hashlib import sha256
           import json
@@ -65,8 +65,8 @@ jobs:
               'NOMURA_GitHub_Upload_11_V21_Companions_Moments.zip',
               'NOMURA_GitHub_Upload_12_V21_After_Dark.zip',
           ]
-          seen = set()
-          for archive in archives:
+          archive_seen = set()
+          for archive in (Path(name) for name in archives if Path(name).is_file()):
               with ZipFile(archive) as z:
                   assert z.testzip() is None, archive
                   for member in z.infolist():
@@ -74,8 +74,8 @@ jobs:
                       name = member.filename
                       p = Path(name)
                       assert name.startswith(prefix) and '..' not in p.parts and not p.is_absolute(), name
-                      assert name not in seen and p.suffix in {'.webp','.svg','.png','.gif','.mp4','.json'}, name
-                      seen.add(name)
+                      assert name not in archive_seen and p.suffix in {'.webp','.svg','.png','.gif','.mp4','.json'}, name
+                      archive_seen.add(name)
                       data = z.read(member)
                       dest = stage / p
                       dest.parent.mkdir(parents=True, exist_ok=True)
@@ -84,6 +84,8 @@ jobs:
                       else:
                           dest.write_bytes(data)
                           total += len(data)
+          # Both archived and directly tracked releases must pass the same manifest checks.
+          seen = {p.relative_to(stage).as_posix() for p in (stage / prefix).rglob('*') if p.is_file()}
           verified = set()
           for manifest, mature, expected in [('manifest.json', False, 101), ('after_dark/manifest.json', True, 24)]:
               records = json.loads((stage / prefix / manifest).read_text())['assets']
@@ -145,7 +147,7 @@ jobs:
               print('Verified 85 illustrated pages, 2 thumbnails and 2 PDF editions.')
           else:
               print('Library assets not fully uploaded; existing storybook remains available.')
-          for page in ['index.html', 'nomura/index.html', 'fable/index.html', 'blood-feud/index.html']:
+          for page in ['index.html', 'nomura/index.html', 'fable/index.html', 'blood-feud/index.html', 'balta/index.html']:
               assert (stage / page).is_file(), page
           for key in ['vaelari','tharn','nymari','ashari','humans','interkin']:
               assert (stage / 'nomura/assets/race-guide' / (key+'.webp')).is_file(), key
@@ -158,6 +160,8 @@ jobs:
         run: |
           node --check nomura/app.js
           node --check nomura/library.js
+          node --check balta/app.js
+          node --check balta/data.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
