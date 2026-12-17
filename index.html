@@ -318,6 +318,7 @@ footer:before{content:"";display:block;height:3px;background:linear-gradient(to 
 .bmc-home-portal{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:25px;background:linear-gradient(110deg,#260f1f,#130d19 70%,#311421);border:1px solid #bb8d71;min-height:240px;margin:20px 0 30px;overflow:hidden;color:#f4e4d5;text-decoration:none!important;box-shadow:0 14px 38px #0008}.bmc-home-portal img{display:block;width:100%;height:265px;object-fit:cover;object-position:center 32%}.bmc-home-copy{padding:23px 25px 23px 0;display:flex;flex-direction:column;gap:9px}.bmc-home-copy .bmc-kicker{font:700 10px Arial,sans-serif;letter-spacing:2px;color:#dbab83}.bmc-home-copy strong{font:500 clamp(32px,4vw,58px)/.95 Georgia,serif;color:#ffefdc}.bmc-home-copy em{color:#e2b68b;font-weight:400}.bmc-home-copy>span:nth-last-child(2){font:italic 22px/1.2 Georgia,serif}.bmc-home-copy .bmc-go{font:700 10px Arial,sans-serif;letter-spacing:1.3px;color:#e6bf95;margin-top:7px}.bmc-home-portal:hover{border-color:#ffdbad;background:linear-gradient(110deg,#341627,#1c1121 70%,#371728)}@media(max-width:600px){.bmc-home-portal{grid-template-columns:1fr}.bmc-home-portal img{height:210px;object-position:center 36%}.bmc-home-copy{padding:0 19px 24px}.bmc-home-copy strong{font-size:39px}.bmc-home-copy>span:nth-last-child(2){font-size:20px}}
 </style>
 <script id="v47-legacy-vows">(()=>{function route(){if(/^#bot\/vow(?:[/?#]|$)/i.test(location.hash)){const suffix=location.hash.slice(8);const dest=new URL('vows/',location.href);if(suffix.startsWith('#'))dest.hash=suffix;else if(suffix.startsWith('/'))dest.hash=suffix.slice(1);location.replace(dest.href);return true}return false}route();window.addEventListener('hashchange',route,true)})();</script><link rel="stylesheet" href="assets/homepage-2026/entrance.css">
+<link rel="stylesheet" href="assets/homepage-nexus/nexus.css">
 </head><body>
 <div class="topbar">CREATORVERSE EXPERIMENT 001 <b>✦</b> ORIGINAL STORIES / ART / MUSIC / CHAOS</div>
 <header class="header"><div class="shell nav"><a href="#top" class="brand" aria-label="KAOSTWINS Home">KAOS<span class="slash">✕</span>TWINS <small>WELCOME TO THE CREATORVERSE</small></a><nav class="navlinks" id="navlinks"><a href="vows/" style="color:#e8c58a">VOWS 🥀</a><a href="eden-mall/" style="color:#cbe1b2">EDEN MALL 🧟</a><a href="blood-moon-court/" style="color:#e8c5a4">BLOOD MOON 🥀</a><a href="the-bloody-nuisance/" style="color:#e7c28f" aria-label="The Bloody Nuisance pirate adventure and treasure hunt">PIRATES ☠️</a><a href="#featured-collabs">Collabs ✦</a><a href="#worlds">Universes</a><a href="#twins">The Twins</a><a href="#music">Music</a><a href="#gallery">Gallery</a><a href="#fan-archive">Fan Art</a><a href="#vote-next">Vote next</a><a href="#community">Community</a></nav><div class="nav-right"><a href="#worlds" class="outline-button">Explore the chaos ↗</a><button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button></div></div></header>
@@ -333,20 +334,40 @@ footer:before{content:"";display:block;height:3px;background:linear-gradient(to 
     </nav></details>
   </div>
 </header>
-<section class="kw-entrance" aria-labelledby="kw-title">
-  <div class="kw-scene" aria-hidden="true"><img src="assets/homepage-2026/entrance.webp" alt="" width="1672" height="941" fetchpriority="high"></div>
-  <div class="kw-haze" aria-hidden="true"></div>
-  <div class="kw-door-copy">
-    <p class="kw-kicker">TWO MINDS · NO ADULT SUPERVISION</p>
-    <h1 id="kw-title"><span>Welcome to</span><strong>THE KAOS<span class="kw-dot">.</span></strong></h1>
-    <p class="kw-tagline">Stories with teeth.<br>Characters with heart.</p>
-    <p class="kw-intro">Original worlds, beautiful disasters and soundtracks that probably need a warning label.</p>
-    <a class="kw-enter" href="#worlds">ENTER THE CREATORVERSE <span aria-hidden="true">↗</span></a>
-    <button type="button" class="kw-listen" id="kw-open-radio"><span aria-hidden="true">♫</span> Open KAOSTWINS Radio</button>
+<section class="kw-entrance kn-entrance" aria-labelledby="kw-title">
+  <div class="kw-scene kn-scene" aria-hidden="true"><img src="assets/homepage-nexus/nexus.webp" alt="" width="1672" height="941" fetchpriority="high"></div>
+  <div class="kn-light" aria-hidden="true"></div>
+  <div class="kn-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="kw-door-copy kn-copy">
+    <p class="kw-kicker kn-kicker">TWO MINDS. ZERO SUPERVISION.</p>
+    <h1 id="kw-title"><span>WELCOME TO</span><strong>THE <em>KAOS.</em></strong></h1>
+    <p class="kw-tagline">Stories with teeth. Characters with heart.</p>
+    <nav class="kn-tickets" aria-label="Featured releases">
+      <a style="--signal:#a7dbff" href="https://kaostwins.github.io/BLACKHOUNDS/"><b>BLACKHOUNDS</b><small>SURVIVAL HORROR ↗</small></a>
+      <a style="--signal:#eec891" href="nomura/five-fools.html"><b>NOMURA</b><small>FANTASY RPG ↗</small></a>
+      <a style="--signal:#ff9e72" href="balta/"><b>BALTA</b><small>CHRISTMAS ROMANCE ↗</small></a>
+    </nav>
+    <a class="kw-enter kn-enter" href="#worlds"><span>ENTER THE CREATORVERSE</span><strong aria-hidden="true">↗</strong></a>
+    <button type="button" class="kw-listen" id="kw-open-radio"><span aria-hidden="true">♫</span> TUNE INTO KAOS RADIO</button>
   </div>
-  <div class="kw-hosts"><a class="kw-host" href="zea/"><small>THE FRONTWOMAN</small><strong>Zea Levallan</strong></a><a class="kw-host" href="#bot/ronan"><small>THE DRUMMER</small><strong>Ronan Levallan</strong></a></div>
+  <div class="kw-hosts kn-hosts"><a class="kw-host" href="#bot/ronan"><small>THE DRUMMER</small><strong>Ronan Levallan</strong></a><a class="kw-host" href="zea/"><small>THE FRONTWOMAN</small><strong>Zea Levallan</strong></a></div>
   <a class="kw-scroll" href="#kw-featured">SCROLL TO UNRAVEL <span aria-hidden="true">↓</span></a>
 </section>
+<div id="kn-radio" aria-label="KAOSTWINS Radio" class="kn-radio">
+  <button type="button" id="kn-radio-queue" class="kn-radio-track" aria-label="Open soundtrack queue" aria-expanded="false" aria-controls="kaos-radio-panel">
+    <span class="kn-cover" id="kn-cover" aria-hidden="true"></span>
+    <span class="kn-track-info"><strong id="kn-title">Raised Wrong</strong><small id="kn-artist">Zea feat. Ronan</small></span>
+    <span class="kn-queue-label">QUEUE ↑</span>
+  </button>
+  <div class="kn-radio-buttons">
+    <button type="button" id="kn-prev" aria-label="Previous track" title="Previous track">◀◀</button>
+    <button type="button" id="kn-play" class="kn-play" aria-label="Play Raised Wrong" title="Play or pause">▶</button>
+    <button type="button" id="kn-next" aria-label="Next track" title="Next track">▶▶</button>
+  </div>
+  <div class="kn-radio-progress"><span id="kn-elapsed" class="kn-time">0:00</span><div class="kn-seek-wrap"><div class="kn-wave" aria-hidden="true"></div><input id="kn-seek" aria-label="Track progress" type="range" value="0" min="0" max="1000" disabled></div><span id="kn-duration" class="kn-time">0:00</span></div>
+  <label class="kn-volume" for="kn-volume"><span aria-hidden="true">♫</span><span class="kn-visually-hidden">Volume</span><input id="kn-volume" type="range" min="0" max="1" step="0.05" value="0.75"></label>
+  <span id="kn-radio-status" class="kn-visually-hidden" role="status"></span>
+</div>
 <section class="kw-spotlight" id="kw-featured" aria-labelledby="kw-featured-title">
   <div class="kw-spotlight-head"><h2 id="kw-featured-title">On the marquee<span>.</span></h2><a href="#worlds">All universes ↗</a></div>
   <div class="kw-releases">
@@ -3473,4 +3494,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="assets/fourth-cup/fourth-content.js"></script>
 <script src="assets/ashbourne/ashbourne.js"></script>
 <script src="assets/v45/site-patch.js"></script>
+<script src="assets/homepage-nexus/nexus.js"></script>
 </body></html>
