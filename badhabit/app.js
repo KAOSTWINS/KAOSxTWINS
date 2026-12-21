@@ -24,11 +24,41 @@ $$('.collect').forEach(b=>b.onclick=()=>{const item=d.collectibles.find(x=>x[0]=
 $$('.phone-tab').forEach(b=>b.onclick=()=>{$$('.phone-tab').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});$$('.phone-screen').forEach(x=>x.hidden=x.id!=='phone-'+b.dataset.phone)});
 let drafts=0;function drawDrafts(){const e=$('#draft-list');e.replaceChildren(...d.drafts.slice(0,drafts).map((x,i)=>{const p=el('p','draft',x);if(i===d.drafts.length-1)p.append(el('small','fine',' • 11:17 PM'));return p}));$('#reveal-draft').disabled=drafts===d.drafts.length;$('#reveal-draft').textContent=drafts===d.drafts.length?'All drafts revealed':'Reveal next draft'}$('#reveal-draft').onclick=()=>{drafts=Math.min(drafts+1,d.drafts.length);drawDrafts()};$('#reset-drafts').onclick=()=>{drafts=0;drawDrafts()};drawDrafts();
 let vote=safe.get('vote',null);function drawVote(){const e=$('#vote-result');e.replaceChildren();if(vote){e.append(el('p','fine','Your vote: '+vote+' (saved on this device).'),el('div','draft','Roxie: “What did you break, Jude?”'),el('div','draft','Vance is already fetching the toolbox.'));}else e.append(el('p','fine','No vote yet.'))}$$('[data-vote]').forEach(b=>b.onclick=()=>{vote=b.dataset.vote;safe.set('vote',vote);drawVote()});$('#reset-vote').onclick=()=>{vote=null;safe.set('vote',null);drawVote()};drawVote();
+const audio=$('#audio'),deck=$('#deck'),status=$('#track-status');
+let active=-1;
 d.tracks.forEach((t,i)=>{
-const row=el('div','track'),b=el('button','button acid','View');
-b.setAttribute('aria-label','View '+t.title);
-row.append(el('span','track-icon','0'+(i+1)),el('strong','',t.title),b);
-$('#track-list').append(row);
-b.onclick=()=>{$('#artwork').src=$('#art-save').href=A+t.art+'.webp';$('#artwork').alt=t.title+' artwork';$('#art-save').download=t.title+'.webp';$('#song-title').textContent=t.title;$('#track-status').textContent=i?'Tax Evasion, the only adult in the room, made the album cover.':'“Am I the problem? Probably. Am I pretty? Obviously.”'};
+const row=el('div','track'),label=el('div'),b=el('button','button acid','Play');
+b.dataset.play=i;label.append(el('strong','',t.title),el('small','',t.credit));row.append(el('span','track-icon','0'+(i+1)),label,b);$('#track-list').append(row)
 });
+function sync(){
+ const playing=!audio.paused;
+ $$('[data-play]').forEach(b=>{
+ const i=Number(b.dataset.play),on=playing&&active===i;
+ b.setAttribute('aria-label',(on?'Pause ':'Play ')+d.tracks[i].title);
+ b.setAttribute('aria-pressed',String(on));
+ if(b.querySelector('b'))b.querySelector('b').textContent=on?'Ⅱ':'▶';
+ else{b.textContent=on?'Pause':'Play';b.parentNode.classList.toggle('playing',on)}
+ });
+ if(active>=0)status.textContent=(audio.ended?'Finished • ':playing?'Playing • ':'Paused • ')+d.tracks[active].title;
+}
+function choose(i){
+ if(i===active&&!audio.paused){audio.pause();return}
+ const t=d.tracks[i];
+ if(i!==active){
+ active=i;audio.src=t.src;
+ $('#current-song').textContent=$('#song-title').textContent=t.title;
+ const cover=A+t.art+'.webp';
+ $('#mini-art').src=$('#artwork').src=$('#art-save').href=cover;
+ $('#artwork').alt=t.title+' artwork';$('#art-save').download=t.title+'.webp';
+ }
+ deck.hidden=false;document.body.classList.add('listening');
+ audio.play().catch(e=>{if(e.name!=='AbortError')status.textContent='Press play on the audio controls to start.'})
+}
+$$('[data-play]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.play)));
+['play','pause','ended'].forEach(k=>audio.addEventListener(k,sync));
+audio.addEventListener('error',()=>status.textContent='Unable to load this track. Please try the other demo.');
+$('#skip-song').onclick=()=>choose((active+1)%d.tracks.length);
+$('#stop-song').onclick=()=>{audio.pause();audio.currentTime=0;deck.hidden=true;document.body.classList.remove('listening');sync();status.textContent='Pick a track to start listening.'};
+sync();
+$('#enter-after').onclick=()=>{const container=$('#after-groups');container.replaceChildren();d.after.forEach(group=>{const sec=el('section','after-group');sec.append(el('h3',group.color,group.name));const g=el('div','gallery');group.items.forEach((item,i)=>g.append(card(item,group.items,i)));sec.append(g);container.append(sec)});$('#age-gate').hidden=true;$('#after-gallery').hidden=false;$('#leave-after').focus()};$('#leave-after').onclick=()=>{$('#after-groups').replaceChildren();$('#after-gallery').hidden=true;$('#age-gate').hidden=false;$('#enter-after').focus()};
 })();
