@@ -13,7 +13,7 @@ $('#reveal').addEventListener('click',()=>{const el=$('#secret');el.replaceChild
 $('#adult-enter').addEventListener('click',()=>{$('#adult-grid').replaceChildren(...data.adult.map(makeShot));$('#adult-grid').hidden=false;$('#adult-close').hidden=false;$('#adult-enter').hidden=true});$('#adult-close').addEventListener('click',()=>{$('#adult-grid').hidden=true;$('#adult-grid').replaceChildren();$('#adult-close').hidden=true;$('#adult-enter').hidden=false});
 let squeakTimer;$('#squeak').addEventListener('click',()=>{playEffect('kevin');clearTimeout(squeakTimer);$('#squeak-message').textContent='';squeakTimer=setTimeout(()=>$('#squeak-message').textContent='[a single, incriminating squeak]',350)});
 $('#role-form').addEventListener('submit',e=>{e.preventDefault();playEffect('stamp');$('#badge-role').textContent=new FormData(e.target).get('role');$('#badge').hidden=false;if(config.playUrl){$('#play-link').href=config.playUrl;$('#play-link').hidden=false;$('#play-notice').hidden=true}$('#badge').scrollIntoView({block:'nearest'})});
-for(const [name,key] of [['KAOSTWINS','kaostwinsUrl'],['Avenoire','avenoireUrl'],['Sasha','sashaUrl']])if(config[key]){const a=document.createElement('a');a.href=config[key];a.textContent=name+' · ';$('#credits-links').append(a)}
+for(const [name,key] of [['KAOSTWINS','kaostwinsUrl'],['Avenoire','avenoireUrl']])if(config[key]){const a=document.createElement('a');a.href=config[key];a.textContent=name+' · ';$('#credits-links').append(a)}
 
 $('.onboarding').addEventListener('click',()=>showImage('assets/brand/onboarding.webp','Your role. Your history. Your choice.'));
 
