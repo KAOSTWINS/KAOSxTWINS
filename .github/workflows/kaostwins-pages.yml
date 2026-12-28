@@ -16,6 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Ensure audio optimiser is available
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -q
+            sudo apt-get install -y ffmpeg
+          fi
       - name: Stage the public site without installation archives
         run: |
           python - <<'PY'
@@ -156,6 +162,44 @@ jobs:
           for key in ['vaelari','tharn','nymari','ashari','humans','interkin']:
               assert (stage / 'nomura/assets/race-guide' / (key+'.webp')).is_file(), key
           assert (stage / 'nomura/race-guide.css').is_file()
+          # Preserve source audio in Git; optimise only the staged public copies when
+          # the shared site approaches the Pages size limit. URLs stay unchanged.
+          if total >= 975_000_000:
+              from shutil import which
+              import os
+              if not which('ffmpeg'):
+                  raise RuntimeError('ffmpeg is required to optimise the staged audio')
+              target = 940_000_000
+              candidates = sorted(
+                  (p for p in stage.rglob('*.mp3')
+                   if p.stat().st_size >= 1_500_000
+                   and (Path(p.relative_to(stage))).is_file()),
+                  key=lambda p: p.stat().st_size, reverse=True)
+              for bitrate in ('128k', '112k'):
+                  for dest in candidates:
+                      if total <= target:
+                          break
+                      source = Path(dest.relative_to(stage))
+                      previous_size = dest.stat().st_size
+                      temp = dest.with_name(dest.stem + '.pages-tmp.mp3')
+                      try:
+                          subprocess.run([
+                              'ffmpeg', '-nostdin', '-hide_banner', '-loglevel', 'error',
+                              '-y', '-i', str(source), '-map', '0:a:0', '-map_metadata', '0',
+                              '-vn', '-c:a', 'libmp3lame', '-b:a', bitrate, str(temp)
+                          ], check=True)
+                          new_size = temp.stat().st_size
+                          if 0 < new_size < previous_size:
+                              os.replace(temp, dest)
+                              total -= previous_size - new_size
+                              print(f'Optimised {source}: {previous_size:,} -> {new_size:,} bytes ({bitrate})')
+                      except subprocess.CalledProcessError as exc:
+                          print(f'Kept original audio for {source}: ffmpeg exited {exc.returncode}')
+                      finally:
+                          temp.unlink(missing_ok=True)
+                  if total <= target:
+                      break
+              print(f'Audio optimisation: staged site now {total:,} bytes; source files unchanged.')
           (stage / '.nojekyll').touch()
           print(f'Staged {total:,} bytes; excluded {skipped:,} bytes of installation ZIPs and externally streamed media.')
           assert total < 975_000_000, 'Public site exceeds the 975 MB safety budget.'
