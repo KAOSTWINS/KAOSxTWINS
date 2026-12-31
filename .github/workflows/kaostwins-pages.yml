@@ -175,7 +175,7 @@ jobs:
                    if p.stat().st_size >= 1_500_000
                    and (Path(p.relative_to(stage))).is_file()),
                   key=lambda p: p.stat().st_size, reverse=True)
-              for bitrate in ('128k', '112k'):
+              for bitrate in ('128k', '112k', '96k', '80k', '64k'):
                   for dest in candidates:
                       if total <= target:
                           break
